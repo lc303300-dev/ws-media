@@ -84,12 +84,50 @@ if ($profileDirs.Count -eq 0) {
 # 宿主污染检查（2026-10-27 启动崩溃的根因）：
 # profile\node_modules\@deepseek-ai 会让 DSH 自带的核心插件解析到插件自带的旧版内部包，
 # 旧版缺 asar 内部依赖 -> tools/agents 服务无人注册 -> 必需插件 agent-loop 起不来。
-# 本包已把 @deepseek-ai/* 打进 dist（不再写进 dependencies），正常情况下这个目录不该存在；
-# 一旦出现，必须由用户改名移走，绝不静默继续。
+# 本包已把 @deepseek-ai/* 打进 dist（不再写进 dependencies），正常情况下这个目录不该存在。
+#
+# 判据修正（2026-12-01）：目录"存在"不等于"污染"。
+# @deepseek-ai 下若只是指向已删除路径的悬空 junction/symlink，Node 解析会跳过它继续向上，
+# 既不劫持也不报错（实测：填充与否决定是否命中，悬空项被透明跳过）。
+# 只有能真正读出 package.json 的副本才会被 Node 命中并顶替宿主包 —— 那才必须改名移走。
+# 悬空残留只提示（它会让后续 install 复用这层错误布局），不判失败。
+function Get-ShadowingHostCopies {
+    param([string]$ScopeDir)
+    $found = [System.Collections.Generic.List[string]]::new()
+    $stale = [System.Collections.Generic.List[string]]::new()
+    if (-not (Test-Path -LiteralPath $ScopeDir -PathType Container)) { return @{ Live = $found; Stale = $stale } }
+    foreach ($pkg in @(Get-ChildItem -LiteralPath $ScopeDir -Force -ErrorAction SilentlyContinue)) {
+        $manifest = Join-Path $pkg.FullName "package.json"
+        if (Test-Path -LiteralPath $manifest -PathType Leaf) {
+            # 真实可读 = 会被 Node 命中的副本
+            $found.Add($pkg.Name)
+        } else {
+            # 悬空链接：目录项在，但目标已不存在（读不到 package.json）
+            $stale.Add($pkg.Name)
+        }
+    }
+    return @{ Live = $found; Stale = $stale }
+}
+
+$scopeChecks = @()
 foreach ($profile in $profileDirs) {
-    $pollution = Join-Path $profile.FullName "node_modules\@deepseek-ai"
-    if (Test-Path -LiteralPath $pollution) {
-        $errors.Add("profile '$($profile.Name)' is polluted: $pollution — it shadows host core plugins and can crash startup; rename it away (e.g. @deepseek-ai.bak) and restart dsh")
+    $scopeChecks += @{ Label = "profile '$($profile.Name)'"; Dir = (Join-Path $profile.FullName "node_modules\@deepseek-ai") }
+}
+# 共享层盲区补检：profiles\node_modules 是每个 profile 解析都会向上经过的一层，
+# 旧版脚本只查各 profile 自己的 node_modules，漏掉了这里。
+$sharedScope = Join-Path $profilesRoot "node_modules\@deepseek-ai"
+if (Test-Path -LiteralPath $sharedScope -PathType Container) {
+    $scopeChecks += @{ Label = "profiles shared layer"; Dir = $sharedScope }
+}
+foreach ($scope in $scopeChecks) {
+    $result = Get-ShadowingHostCopies -ScopeDir $scope.Dir
+    if ($result.Live.Count -gt 0) {
+        $errors.Add("$($scope.Label) is polluted: $($scope.Dir) — readable copies shadow host core plugins and can crash startup ($($result.Live.Count) package(s), e.g. $((@($result.Live) | Select-Object -First 3) -join ', ')); rename it away (e.g. @deepseek-ai.bak) and restart dsh")
+    } elseif ($result.Stale.Count -gt 0) {
+        Write-Host "  [warn] $($scope.Label): $($result.Stale.Count) 个悬空 @deepseek-ai/* 链接（目标已不存在）" -ForegroundColor DarkYellow
+        Write-Host "         不劫持宿主（Node 会跳过悬空项），但会让后续 install 复用这层错误布局；确认无用后改名移走：$($scope.Dir)" -ForegroundColor DarkYellow
+    } else {
+        Write-Host "  OK   $($scope.Label): 无 @deepseek-ai 宿主副本" -ForegroundColor Gray
     }
 }
 

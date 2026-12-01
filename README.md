@@ -85,11 +85,19 @@ New-Item -ItemType Junction -Path "$env:USERPROFILE\.dsh\profiles\<profile>\node
 - `dependencies` 加 `"dsh-media-plugins": "link:<代码目录，正斜杠>"`
 - `dsh.profile.bundles` 加 `"dsh-media-plugins"`
 
-**装完必须自检**（结果为 `False` 才算干净）：
+**装完必须自检**——判据是"有没有**可读**的宿主副本"，不是"目录在不在"：
 
 ```powershell
-Test-Path "$env:USERPROFILE\.dsh\profiles\<profile>\node_modules\@deepseek-ai"
+$scope = "$env:USERPROFILE\.dsh\profiles\<profile>\node_modules\@deepseek-ai"
+@(Get-ChildItem -LiteralPath $scope -Force -ErrorAction SilentlyContinue |
+    Where-Object { Test-Path -LiteralPath (Join-Path $_.FullName 'package.json') -PathType Leaf }
+).Count   # 必须是 0
 ```
+
+为什么不能只看目录存在：指向已删除路径的**悬空 junction/symlink** 会让 `Test-Path` 返回 `True`，
+但 Node 解析会透明跳过它（不劫持宿主、也不报错）。只有能读出 `package.json` 的副本才会被 Node
+命中并顶替宿主包——那才是必须改名移走的污染。直接跑 `scripts\verify-deployment.ps1`
+即可，它已按此判据分别报告"污染"与"悬空残留"。
 
 ### 不推荐：npm / tarball（仍会写进 profile）
 
@@ -98,7 +106,7 @@ dsh plugin --profile <name> add dsh-media-plugins                # npm
 dsh plugin --profile <name> add ./dsh-media-plugins-0.3.2.tgz    # tarball
 ```
 
-装完同样跑上面那条自检；一旦 `@deepseek-ai` 出现，立刻改名移走并冷启动。
+装完同样跑上面那条自检；计数大于 0（存在可读副本）才需要立刻改名移走并冷启动。
 
 安装后 `dsh --profile <name> --dump-config` 应看到 `dsh-media-plugins` 层及其全部工具。
 

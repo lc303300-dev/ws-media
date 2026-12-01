@@ -126,11 +126,32 @@ if ($needLink -or $needBundle) {
 }
 
 Step '6/6 自检'
-$pollution = Join-Path $profileNm '@deepseek-ai'
-if (Test-Path $pollution) {
-    throw "profile 被污染：$pollution 存在。请改名移走（如 @deepseek-ai.bak）后重跑。"
+# 判据修正（2026-12-01）：目录存在 != 污染。
+# 只有能读出 package.json 的副本才会被 Node 命中并顶替宿主包；指向已删除路径的悬空
+# junction 会被 Node 透明跳过（不劫持、不报错），不值得因此中断安装。
+# 共享层 profiles\node_modules 也要查：它同样是每个 profile 解析都会经过的一层。
+function Test-ShadowingCopies {
+    param([string]$ScopeDir)
+    $live = @()
+    if (-not (Test-Path -LiteralPath $ScopeDir -PathType Container)) { return @{ Live = $live; Stale = 0 } }
+    $stale = 0
+    foreach ($pkg in @(Get-ChildItem -LiteralPath $ScopeDir -Force -ErrorAction SilentlyContinue)) {
+        if (Test-Path -LiteralPath (Join-Path $pkg.FullName 'package.json') -PathType Leaf) { $live += $pkg.Name } else { $stale++ }
+    }
+    return @{ Live = $live; Stale = $stale }
 }
-Ok 'profile\node_modules\@deepseek-ai 不存在（干净）'
+$sharedScope = Join-Path $profilesRoot 'node_modules\@deepseek-ai'
+foreach ($scope in @(
+        @{ Label = "profile $Profile"; Dir = (Join-Path $profileNm '@deepseek-ai') },
+        @{ Label = 'profiles shared layer'; Dir = $sharedScope }
+    )) {
+    $check = Test-ShadowingCopies -ScopeDir $scope.Dir
+    if ($check.Live.Count -gt 0) {
+        throw "$($scope.Label) 被污染：$($scope.Dir) 有 $($check.Live.Count) 个可读宿主副本（会顶替宿主包）。请改名移走（如 @deepseek-ai.bak）后重跑。"
+    }
+    if ($check.Stale -gt 0) { Warn "$($scope.Label)：$($check.Stale) 个悬空 @deepseek-ai/* 链接（不劫持宿主，确认无用后建议移走）" }
+}
+Ok '无 @deepseek-ai 可读宿主副本（干净）'
 $distEntry = Join-Path $RepoDir 'dist\index.js'
 if (-not (Test-Path $distEntry)) { throw "缺少 $distEntry，请先 pnpm build" }
 Ok 'dist/index.js 存在'
