@@ -288,7 +288,7 @@ export function launchGateGuidance(privateRoot: string): string {
   ].join('\n')
 }
 
-/** Read state for `media_status` / CLI display. */
+/** Read state for CLI display and diagnostics. */
 export async function launchGateStatus(privateRoot: string): Promise<{
   pending: LaunchPlan[]
   validTickets: Array<LaunchTicket & { remainingMs: number }>

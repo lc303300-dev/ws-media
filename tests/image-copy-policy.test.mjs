@@ -1,8 +1,8 @@
 /**
  * Image-copy policy: every preview / provider copy is capped at 1920 px and
  * written as JPEG q85; PNG is kept only when the source actually has alpha.
- * Locked here because this policy is shared by image_preview, prompt_batch,
- * creative_writer (vision) and the video/image provider staging paths.
+ * Locked here because this policy is shared by image_preview, prompt_batch
+ * and the video/image provider staging paths.
  */
 import test from 'node:test'
 import assert from 'node:assert/strict'

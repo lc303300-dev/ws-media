@@ -21,28 +21,27 @@ Require-Path (Join-Path $RepositoryRoot "dist\index.js") "bundle entry"
 if ($isSourceCheckout) {
     Require-Path (Join-Path $RepositoryRoot "tsdown.config.ts") "build config"
 }
-foreach ($tool in @("tool-image-gen", "tool-video-gen", "tool-batch-image", "tool-prompt-batch", "tool-status", "tool-dreamina-account", "tool-video-to-gif", "tool-skill-registry", "tool-project", "tool-curator", "tool-revision", "tool-image-skill-curator", "tool-image-skill-pipeline")) {
+foreach ($tool in @("tool-image-gen", "tool-video-gen", "tool-batch-image", "tool-prompt-batch", "tool-revision", "tool-dreamina-account", "tool-canvas", "tool-video-to-gif", "tool-preview", "tool-grid-split")) {
     Require-Path (Join-Path $RepositoryRoot "dist\$tool.js") "built tool bundle $tool"
 }
 # 共享域 bundle（tsdown 从 dist/ 抽出的共享 chunk；单消费者内联的模块以源码存在性校验）
 # 注意：只有被两个及以上入口引用的模块才会抽成独立 chunk（failure 现已被内联，
 # 不再产出 dist/failure.js），所以这里只校验真正会产出的 chunk。
-foreach ($core in @("adapters", "corpus-core", "curator-core", "dreamina-account", "gif-core", "image-ops", "image-skill-core", "private-runtime", "project-core", "registry-core", "revision-core")) {
+foreach ($core in @("adapters", "corpus-core", "dreamina-account", "gif-core", "image-ops", "private-runtime", "revision-core", "batch-core", "media-client", "video-canvas-pipeline")) {
     Require-Path (Join-Path $RepositoryRoot "dist\$core.js") "built shared bundle $core"
 }
 if ($isSourceCheckout) {
-    foreach ($coreSource in @("adapters", "batch-core", "corpus-core", "corpus-ledger", "curator-core", "dreamina-account", "dreamina-canvas", "dreamina-keychain", "prompt-batch-core", "failure", "gif-core", "image-ops", "image-skill-core", "media-client", "private-runtime", "project-core", "registry-core", "revision-core", "video-canvas-pipeline", "video-policy")) {
+    foreach ($coreSource in @("adapters", "batch-core", "corpus-core", "corpus-ledger", "dreamina-account", "dreamina-canvas", "dreamina-keychain", "prompt-batch-core", "failure", "gif-core", "image-ops", "media-client", "private-runtime", "revision-core", "video-canvas-pipeline", "video-policy", "exec", "ratios", "grid-detect", "grid-split-core", "canvas-browser", "json-safe", "pkg-root")) {
         Require-Path (Join-Path $RepositoryRoot "src\shared\$coreSource.ts") "shared core source $coreSource"
     }
 } else {
     Write-Host "  [info] 非源码检出（无 src/），跳过 src/*.ts 与 tsdown.config.ts 校验" -ForegroundColor DarkGray
 }
 # 技能
-foreach ($skill in @("default-image-generation", "default-video-generation", "batch-image-generation", "video-prompt-orchestrator", "video-director-prompt", "video-skill-router", "codex-cs-skill-curator", "video-to-gif", "image-skill-router", "image-skill-curator", "image-repaint-cleanup")) {
+foreach ($skill in @("default-image-generation", "default-video-generation", "batch-image-generation", "video-prompt-orchestrator", "video-director-prompt", "drama-mode", "drama-tvc-prompt", "video-to-gif", "video-upscale", "video-interpolate", "image-repaint-cleanup")) {
     Require-Path (Join-Path $RepositoryRoot "skills\$skill\SKILL.md") "skill $skill"
 }
 Require-Path (Join-Path $RepositoryRoot "refs\forge-index.jsonl") "seedance-forge corpus"
-Require-Path (Join-Path $RepositoryRoot "refs\image-skill-library\scene-storyboard-grid\intake-receipt.json") "image-skill library package"
 # 运行时二进制 / 工具
 $binDir = Join-Path $RepositoryRoot "bin"
 # 生成线路现在依赖即梦画布 CLI（dreamina-canvas）：优先看配置/包内/~bin/PATH。
@@ -151,7 +150,7 @@ if (Test-Path -LiteralPath $installedSkills -PathType Container) {
             $errors.Add("installed $repaintSkillId copy does not pin comfly-gemini-flash-preview")
         }
     }
-    foreach ($skill in @("default-image-generation", "default-video-generation", "batch-image-generation", "video-prompt-orchestrator", "video-director-prompt", "video-skill-router", "codex-cs-skill-curator", "video-to-gif", "image-skill-router", "image-skill-curator", "drama-tvc-prompt", "image-repaint-cleanup")) {
+    foreach ($skill in @("default-image-generation", "default-video-generation", "batch-image-generation", "video-prompt-orchestrator", "video-director-prompt", "drama-tvc-prompt", "video-to-gif", "image-repaint-cleanup")) {
         $repoSkill = Join-Path $RepositoryRoot "skills\$skill\SKILL.md"
         $installedSkill = Join-Path $installedSkills "$skill\SKILL.md"
         if (-not (Test-Path -LiteralPath $installedSkill -PathType Leaf)) {
@@ -164,25 +163,6 @@ if (Test-Path -LiteralPath $installedSkills -PathType Container) {
     Write-Host "  [info] $installedSkills 不存在，跳过已安装技能副本校验" -ForegroundColor DarkGray
 }
 
-# creative_writer 的 Comfly LLM provider：dsh-base 的 llm-pi-ai 默认「零路由」挂载，
-# profile 的 cordis.patch.yml 不写 provider 时，creative_writer 会直接报
-# `no adapter registered for provider "comfly"`。缺了就提示修复脚本，不阻断其它校验。
-if (Test-Path -LiteralPath $profilesRoot -PathType Container) {
-    $missingProvider = @()
-    foreach ($profileDir in (Get-ChildItem -LiteralPath $profilesRoot -Directory -ErrorAction SilentlyContinue)) {
-        if (-not (Test-Path -LiteralPath (Join-Path $profileDir.FullName "package.json") -PathType Leaf)) { continue }
-        $profilePatch = Join-Path $profileDir.FullName "cordis.patch.yml"
-        if (-not (Test-Path -LiteralPath $profilePatch -PathType Leaf)) { $missingProvider += $profileDir.Name; continue }
-        $patchText = [System.IO.File]::ReadAllText($profilePatch, [System.Text.UTF8Encoding]::new($false))
-        if ($patchText -notmatch '(?m)^\s+comfly:\s*$') { $missingProvider += $profileDir.Name }
-    }
-    if ($missingProvider.Count -gt 0) {
-        Write-Host "  [warn] llm-pi-ai 缺少 comfly provider（creative_writer 不可用）: $($missingProvider -join ', ')" -ForegroundColor DarkYellow
-        Write-Host "         修复: powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\ensure-llm-provider.ps1" -ForegroundColor DarkYellow
-    } else {
-        Write-Host "  OK   llm-pi-ai comfly provider（creative_writer / Gemini 4）" -ForegroundColor Gray
-    }
-}
 
 if ($errors.Count -gt 0) {
     Write-Host "Deployment verification FAILED:" -ForegroundColor Red

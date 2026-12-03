@@ -1,20 +1,15 @@
-# AGENTS.md
+﻿# AGENTS.md
 
-DSH Studio 媒体能力包。一次安装提供 18 个工具、12 个技能与一个完成通知，是 Codex_Wsstudio
-能力指南在 DSH 平台上的重建。本文件给在此仓库工作的 Agent 一个最小但足够的上下文。
-
-> **火山方舟通道已屏蔽**：`cordis.patch.yml` 里 `Ws_tool-vision`（`describe_image`）的注册被注释，
-> 实际注册 16 个工具；`setup.ps1` 默认也不再引导 `VOLCANO_ENGINE_API_KEY` 与
-> `llm-pi-ai.providers.volcengine`。恢复：`.\setup.ps1 -EnableVolcano` + 取消该两行注释 + 重启 dsh。
-> `src/tool-vision.ts` 实现保留，`media_status` 里该项显示 `disabled`。
-
+DSH 媒体能力包。一次安装提供 10 个工具与 18 个技能：只做图片/视频的生成与处理，
+以及写这些媒体提示词的技能。**本包不含任何 Agent 定制能力**（创作代理、看图代理、
+费用统计、部署自检、Skill 治理均已于 2026-12-03 移除）。
 ## 文档索引（先读这里）
 
 | 想了解 | 去看 |
 |---|---|
 | 产出应该长什么样、什么不许做（业务口径） | [`docs/business-rules.md`](docs/business-rules.md) |
 | 为什么这么实现（兼容门 / 依赖打包 / 模块边界） | [`docs/architecture.md`](docs/architecture.md) |
-| 各工具的参数语义与硬门（creative_writer / batch_image / 视频提交 / 画布） | [`docs/tool-contracts.md`](docs/tool-contracts.md) |
+| 各工具的参数语义与硬门（batch_image / 视频提交 / 画布） | [`docs/tool-contracts.md`](docs/tool-contracts.md) |
 | 画布操作、画板制片流程、账号切换、踩坑 | [`docs/operations.md`](docs/operations.md) |
 | 能力怎么用（按任务） | `skills/*/SKILL.md` |
 
@@ -24,11 +19,9 @@ DSH Studio 媒体能力包。一次安装提供 18 个工具、12 个技能与�
 
 ## 创作线路（路由）
 
-- **视频**：默认走导演线 `skills/video-prompt-orchestrator`；仅用户显式要求「启用 Skill 模式」才走
-  `skills/video-skill-router` + `project_pipeline` + `skill_registry`（`create` 有 `skill_mode=true` 硬门）。
+- **视频**：只有一条线 —— `skills/video-prompt-orchestrator`（导演线）。单条走非破坏性提示词门，多素材走批次模式（`prompt_batch`）。
 - **短剧 / 剧情 TVC**：入口 `skills/drama-mode`（解耦能力集），规则库 `skills/drama-tvc-prompt`。
-- **图片**：`skills/default-image-generation`（单张）/ `skills/batch-image-generation`（批量）；
-  治理层 `image-skill-curator` / `image_skill_pipeline` 只在用户上传资料入库时走。
+- **图片**：`skills/default-image-generation`（单张）/ `skills/batch-image-generation`（批量）/ `skills/image-repaint-cleanup`（洗图）。
 - 各线路的参数级细节见 `docs/tool-contracts.md`。
 
 ## 布局

@@ -29,14 +29,13 @@ generate_video 是**一条统一管线**，不区分单条与批量：任何一�
 7. **任务状态**：任务状态与 `submit_id` 持久化在私有运行目录，同一任务绝不重复提交；不确定提交（needs_review）绝不自动重试。
 8. 每次调用消耗积分：正式提交前确认意图与时长/比例/分辨率/模型。
 
-## 创作门（视频端硬门）
+## 提示词来源
 
-> `generate_video` 在 **production / production_submit_only** 提交前会检查本工作区最近 24 小时是否有 `creative_writer` 记录（`kind ∈ {prompt, script, story, copy}`）；没有就**拒绝提交**。图片提示词不在此门范围。
+> `generate_video` 不校验提示词的来源。
 
-- **正常路径（2026-11-10 分工）**：提示词由 **Agent 自己写**（从执行脚本/素材改写，画面内容与逐镜行不外包给 Gemini）；提交时传 `allow_manual_prompts: true` + `manual_prompts_reason`（如「2026-11-10 分工：提示词层由 Agent 改写」）留痕。
-- **用户自带提示词 / 明确要求不改写（normalize-only）**：传 `allow_manual_prompts: true`，并**必须**传 `manual_prompts_reason`（如“用户自带提示词，要求原样提交”）；结果会回 `manual_prompts: true` 留痕。缺 reason 会被拒绝。
-- **Agent 自写是最终兜底**：`creative_writer` 不可用、或失败一次后，Agent 可以直接写提示词并提交，但必须走同一条豁免（`allow_manual_prompts: true` + reason 说明“Gemini 失败后的 Agent 兜底”）。**不得静默手写**。
-- 被拒时不要反复重试同一次提交：先补 `creative_writer`，或按上两条显式豁免。
+- **正常路径**：提示词由 **Agent 自己写**（从执行脚本/素材改写）。这是唯一路径，不是兜底。
+- **用户自带提示词 / 明确要求不改写（normalize-only）**：按用户原文提交，不做结构改写。
+- 写作方法论见 `video-director-prompt` 技能与 `refs/director-corpus.md`；素材与镜头结构由 Agent 保证，工具只负责把提示词提交给即梦。
 
 ## 画布项目唯一性（默认，硬规则）
 
@@ -51,7 +50,7 @@ generate_video 是**一条统一管线**，不区分单条与批量：任何一�
    - 建成后它即本会话的唯一项目，用 `--use` 设为当前；走 `generate_video` 时把名字传给 `video_group`（工具自动补日期前缀），画布直建时把完整名传给 `canvas create`。
 4. **会话恢复或换窗口**：先用 `canvas ls` 或持久化的 projectId 认下已有项目再继续，不要另起一个。
 5. **例外**：原项目不可用时（无权限、已删除、状态异常）先报告原因，再新建。
-6. **不要混淆**：这里指的是**即梦画布项目**（canvas project）；Skill 线的 `project_pipeline` 项目是治理层状态机，两者不是一回事。
+6. **不要混淆**：这里指的是**即梦画布项目**（canvas project）。
 
 ## 生成启动门（只盖自动开始，硬门，不可跳过）
 

@@ -1,4 +1,4 @@
-/**
+﻿/**
  * auto_start 硬门（用户 2026-11-13 定）：自动开始改为手动触发。
  *
  * - 默认（不传 auto_start）：只建节点，不提交；
@@ -53,8 +53,6 @@ test('auto_start=true 缺 auto_start_reason → 在付费动作之前拒绝', as
     tool.execute(
       {
         prompt: '镜头推进',
-        allow_manual_prompts: true,
-        manual_prompts_reason: 'test: normalize-only',
         auto_start: true,
         launch_ticket: 'lt_fake',
       },
@@ -70,7 +68,7 @@ test('auto_start=false（默认）不要求 auto_start_reason / 确认门', asyn
   let message = ''
   try {
     await tool.execute(
-      { prompt: '镜头推进', allow_manual_prompts: true, manual_prompts_reason: 'test: normalize-only' },
+      { prompt: '镜头推进',  },
       execCtx(cwd),
     )
   } catch (error) {

@@ -1,4 +1,4 @@
----
+﻿---
 name: drama-diagnose
 description: 短剧诊断（2026-11-17 建）。把客户大纲拆成信息点清单、做四类诊断（时长/台词量不匹配、台词书面化、逻辑常识硬伤、术语品牌口径）、按台词字数反算建议时长，产出 `00-诊断报告.md`。**第一步永远是诊断，不是改写**；忽略并推翻脚本自带的任何时间标注。
 whenToUse: 用户给短剧大纲/脚本要开做、要拆信息点、核时长、或问「这个脚本有什么问题」时。
@@ -6,7 +6,7 @@ whenToUse: 用户给短剧大纲/脚本要开做、要拆信息点、核时长�
 
 # 诊断（大纲 → 信息点 + 四类问题 + 时长核算）
 
-> 规则依据：`drama-tvc-prompt/references/outline-to-jimeng-pipeline.md` §2；执行协议：`guided-production-flow.md` Step 0。
+> 执行协议：`drama-tvc-prompt/references/guided-production-flow.md` Step 0。
 
 ## 输入
 

@@ -1,4 +1,4 @@
-# 运营与操作手册
+﻿# 运营与操作手册
 
 > 从 `AGENTS.md` 拆出（2026-11-24）。画布 CLI 操作、画板批量制片流程、账号切换。
 > 这些是「按步骤做」的手册，不是开发约定。
@@ -7,7 +7,7 @@
 
 > **旧 `dreamina` CLI 自 2026-11 起停止维护**：仓库已**彻底**迁移到画布 CLI —— 旧二进制、旧登录流程（`login --headless`）与**积分余额查询**全部移除。画布 CLI 的 `auth account` 只返回 `userId` / `isVip` / `vipLevel`，不返回余额。
 
-- **一个对话窗口默认只使用同一个画布项目（2026-10-14 用户明确）**：本会话第一次需要画布时确定唯一 canvas project 并一直用它——所有卡片、素材登记、生成、下载与画布链接都落在同一个项目；**新素材/新卡片/新提示词/新批次都不是新建项目的理由**，用户没有明确要求时**不得**调用 `dreamina-canvas canvas create`；既没有当前项目、也没有用户确认过的项目时，用 `canvas ls` 列出已有项目让用户挑一个（仍然不新建）；只有用户显式说"新建项目/新画布"才建（先确认名称与用途，建成后 `--use` 设为当前）；会话恢复或换窗口时先用 `canvas ls` 或持久化 projectId 认下已有项目再继续；原项目不可用（无权限/已删/异常）才另建，且先报告原因。注意这是**即梦画布项目**，与 Skill 线 `project_pipeline` 的治理项目无关。
+- **一个对话窗口默认只使用同一个画布项目（2026-10-14 用户明确）**：本会话第一次需要画布时确定唯一 canvas project 并一直用它——所有卡片、素材登记、生成、下载与画布链接都落在同一个项目；**新素材/新卡片/新提示词/新批次都不是新建项目的理由**，用户没有明确要求时**不得**调用 `dreamina-canvas canvas create`；既没有当前项目、也没有用户确认过的项目时，用 `canvas ls` 列出已有项目让用户挑一个（仍然不新建）；只有用户显式说"新建项目/新画布"才建（先确认名称与用途，建成后 `--use` 设为当前）；会话恢复或换窗口时先用 `canvas ls` 或持久化 projectId 认下已有项目再继续；原项目不可用（无权限/已删/异常）才另建，且先报告原因。注意这是**即梦画布项目**（canvas project）。
 - **二进制**：`dreamina-canvas`（官方安装器装到 `~/bin/dreamina-canvas.exe` + Skill `~/.agents/skills/dreamina-canvas-cli`）。解析顺序：配置 `dreaminaPath`/`dreaminaCanvasPath` → 包内 `bin/` → `~/bin/` → PATH（`resolveCanvasBinary`）。
 - **产品模型完全不同**：画布(project) + 节点(node) + 报价确认 + 可恢复操作。**保存 ≠ 生成**；付费链路固定六段，任何一步不可跳过：`resource upload` → `node create ...（保存）` → `node quote` → `node confirm --credit-ceiling`（取 `creditConfirmationToken`）→ `node run --submit-id` → `operation wait` → `resource download`。
 - **视频公开模式只有** `t2v` / `first_last_frame` / `m2v`，**没有 `i2v`**：无媒体=`t2v`；单图（锁首帧比例）或两张有序图片=`first_last_frame`；单图但**显式指定比例**、或有视频/音频/多图混合参考=`m2v`。`first_last_frame` 合并后引用数必须 1 或 2。

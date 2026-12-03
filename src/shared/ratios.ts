@@ -1,9 +1,7 @@
 /**
  * Canonical media ratio constants (single source of truth — no DSH imports).
  *
- * The 8 image ratios and 6 video ratios were previously duplicated across
- * adapters / registry-core / image-skill-core / image-project-core /
- * project-core / revision-core. They are declared once here and re-exported
+ * The 8 image ratios and 6 video ratios are declared once here and imported
  * by each consumer to prevent drift.
  *
  * @module dsh-media-plugins/shared/ratios

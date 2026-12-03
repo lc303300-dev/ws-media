@@ -41,4 +41,4 @@ whenToUse: 用户要上画布、建节点、提交短剧、或要交付文件清
 
 ## 提交门
 
-`generate_video` / `prompt_batch set_prompts` 仍会查 24h 内 `creative_writer` 记录；按 2026-11-10 分工提示词由 Agent 写，提交时传 `allow_manual_prompts: true` + `manual_prompts_reason`，不要静默手写。
+`generate_video` / `prompt_batch set_prompts` 提交前无来源校验，写好的提示词直接提交即可。

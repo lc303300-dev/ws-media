@@ -1,10 +1,10 @@
-# dsh-media-plugins 组合层：注册媒体与 Studio 工具。
+# dsh-media-plugins 组合层：注册媒体工具。
+#
+# 本包只提供媒体能力：图片/视频的生成与处理，以及写这些媒体提示词的技能。
+# 任何 Agent 定制能力（创作代理、看图代理、费用统计、部署自检、Skill 治理）
+# 都不在这里，2026-12-03 已全部移除。
 #
 # 依赖说明：
-# - 【火山方舟通道：已屏蔽】describe_image（Ws_tool-vision）当前不注册 —— 需要的
-#   settings.yaml llm-pi-ai.providers.volcengine 与 VOLCANO_ENGINE_API_KEY 也一并停用，
-#   setup.ps1 默认不再引导它们。恢复步骤：取消下面 Ws_tool-vision 两行的注释 →
-#   运行 `.\setup.ps1 -EnableVolcano`（或手工在 settings.yaml 配 volcengine provider）→ 重启 dsh。
 # - generate_image / batch_image 的 Key 走 DSH credentials 系统
 #   （COMFLY_API_KEY / APIMART_API_KEY / GEMINI_API_KEY），由 setup 引导写入。
 # - generate_video 默认只建图片/视频节点、不自动开始（用户 2026-11-13 定）：用户在画布
@@ -13,13 +13,8 @@
 #   （video_model_selection_source / video_resolution_selection_source
 #   = user_explicit，代码级硬门）。
 # - video_to_gif 需要 ffmpeg（FFMPEG_PATH 或 PATH 或常见安装路径）。
-# - 所有任务/锁/日志/注册库/项目状态写入 <workspace>/.dsh-media-private/。
+# - 所有任务/锁/日志/项目状态写入 <workspace>/.dsh-media-private/。
 - insert:
-    # 【已屏蔽】火山方舟看图通道（describe_image）。恢复：取消下面两行注释 +
-    # `.\setup.ps1 -EnableVolcano` + 重启 dsh。
-    # - id: Ws_tool-vision
-    #   name: dsh-media-plugins/Ws_tool-vision
-
     - id: Ws_tool-image-gen
       name: dsh-media-plugins/Ws_tool-image-gen
       config:
@@ -48,26 +43,11 @@
         # 画布 CLI 侧每个任务是一条独立节点提交（保存→报价→批准→运行），超出的任务排队。
         videoCapacity: 10
 
-    - id: Ws_tool-skill-registry
-      name: dsh-media-plugins/Ws_tool-skill-registry
-
-    - id: Ws_tool-project
-      name: dsh-media-plugins/Ws_tool-project
-
     - id: Ws_tool-prompt-batch
       name: dsh-media-plugins/Ws_tool-prompt-batch
 
     - id: Ws_tool-revision
       name: dsh-media-plugins/Ws_tool-revision
-
-    - id: Ws_tool-curator
-      name: dsh-media-plugins/Ws_tool-curator
-
-    - id: Ws_tool-image-skill-curator
-      name: dsh-media-plugins/Ws_tool-image-skill-curator
-
-    - id: Ws_tool-image-skill-pipeline
-      name: dsh-media-plugins/Ws_tool-image-skill-pipeline
 
     - id: Ws_tool-batch-image
       name: dsh-media-plugins/Ws_tool-batch-image
@@ -87,9 +67,6 @@
     - id: Ws_tool-grid-split
       name: dsh-media-plugins/Ws_tool-grid-split
 
-    - id: Ws_tool-status
-      name: dsh-media-plugins/Ws_tool-status
-
     # 即梦账号切换：新旧两个 CLI 各持一份独立登录态，都在
     # HKCU\Software\BytedAuthClient\keychain 下（DPAPI 值）——
     #   dreamina                              = 旧 CLI（只剩余额查询）
@@ -105,25 +82,3 @@
     # credit_token，否则拒绝执行。
     - id: Ws_tool-canvas
       name: dsh-media-plugins/Ws_tool-canvas
-
-    - id: Ws_tool-cost
-      name: dsh-media-plugins/Ws_tool-cost
-      config:
-        # 外网（litellm 价表）走本机代理；只在插件加载时拉取一次，不做后台轮询
-        # （常驻定时器会拖住进程退出，任何前端下都没有必要）。
-        proxyUrl: 'http://127.0.0.1:7897'
-
-    # 创意写作子 Agent：写提示词 / 剧本分镜 / 文章 / 文案 / 故事时一次性成稿，
-    # 主 Agent 不必自己逐字创作。provider=comfly 由 llm-pi-ai 提供，
-    # Key 经 apiKeyEnv(COMFLY_API_KEY) 引用；不依赖本机代理（实测可直连）。
-    # 换模型只改这里的 config，不动代码。
-    - id: Ws_tool-creative
-      name: dsh-media-plugins/Ws_tool-creative
-      config:
-        provider: 'comfly'
-        # 默认 thinking-high（质量优先，单次约 1–3 分钟）；要快就传 thinking=base。
-        model: 'gemini-4-argon-thinking-high'
-        # 思考 token 先于正文消耗，预算给足，否则长文会被截断成空回复。
-        maxTokens: 32768
-        # 参考图直读：EXIF 归一化后按最长边 1920px 等比缩放、JPEG q85。
-        maxImageEdge: 1920

@@ -1,14 +1,11 @@
 ﻿# dsh-media-plugins 安装引导
-# 用法: powershell -NoProfile -ExecutionPolicy Bypass -File .\setup.ps1 [-EnableVolcano]
+# 用法: powershell -NoProfile -ExecutionPolicy Bypass -File .\setup.ps1
 #
-# 火山方舟通道（describe_image 看图）当前【已屏蔽】：默认不引导 VOLCANO_ENGINE_API_KEY，
-# 也不写 settings.yaml 的 llm-pi-ai.providers.volcengine。恢复三步：
-#   1) 运行 .\setup.ps1 -EnableVolcano（或手工配置 provider + Key）
-#   2) 在 cordis.patch.yml 里取消 Ws_tool-vision 两行注释
-#   3) 重启 dsh
+# 只做四件事：检查即梦画布 CLI → 写 API Key → 引导即梦登录 → 安装技能。
+# 本包不含任何 Agent 定制能力（creative_writer / describe_image /
+# media_cost / media_status / Skill 治理均已于 2026-12-03 移除）。
 [CmdletBinding()]
 param(
-    [switch]$EnableVolcano,
     # 非交互模式（给 Agent / CI 用）：跳过所有 Read-Host（Key 输入、即梦登录确认），
     # 只做能自动完成的部分（画布 CLI 检查、provider 注册、技能复制、ffmpeg 检查）。
     [switch]$NonInteractive
@@ -24,7 +21,7 @@ Write-Host "== dsh-media-plugins setup ==" -ForegroundColor Cyan
 # 1. 确保即梦画布 CLI（dreamina-canvas）可用
 #    旧 `dreamina` CLI 自 2026-11 起停止维护，仓库已完全迁移到画布 CLI，不再随包分发旧二进制。
 Write-Host ""
-Write-Host "[1/6] 检查即梦画布 CLI (dreamina-canvas)..." -ForegroundColor Yellow
+Write-Host "[1/4] 检查即梦画布 CLI (dreamina-canvas)..." -ForegroundColor Yellow
 $canvasCmd = $null
 try { $canvasCmd = (Get-Command dreamina-canvas.exe -CommandType Application -ErrorAction Stop).Source } catch {}
 if (-not $canvasCmd) {
@@ -43,7 +40,7 @@ if ($canvasCmd) {
 
 # 2. 引导输入两个 Key，写入 .credentials.yaml
 Write-Host ""
-Write-Host "[2/6] 配置 API Key（写入 $credFile）" -ForegroundColor Yellow
+Write-Host "[2/4] 配置 API Key（写入 $credFile）" -ForegroundColor Yellow
 $creds = @{}
 if (Test-Path $credFile) {
     Get-Content $credFile | ForEach-Object {
@@ -66,16 +63,8 @@ function Read-Key([string]$name, [string]$prompt, [string]$current) {
     }
 }
 Write-Host "  官方入口（先去充值 / 获取 Key 再填）：" -ForegroundColor Gray
-if ($EnableVolcano) {
-    Write-Host "    火山方舟: 获取/管理 https://console.volcengine.com/ark ｜ 充值 https://console.volcengine.com/finance/" -ForegroundColor Gray
-    $volcano = Read-Key "VOLCANO_ENGINE_API_KEY" "火山方舟 Key（看图，可留空跳过）" $creds["VOLCANO_ENGINE_API_KEY"]
-} else {
-    $volcano = $null
-    Write-Host "    [已屏蔽] 火山方舟通道（describe_image）：跳过 VOLCANO_ENGINE_API_KEY；恢复用 .\setup.ps1 -EnableVolcano" -ForegroundColor DarkGray
-}
 Write-Host "    Comfly:   充值 https://pay.comfly.chat/pay/ ｜ 获取/管理 https://comfly.chat" -ForegroundColor Gray
 $comfly = Read-Key "COMFLY_API_KEY" "Comfly Key（生图主通道，可留空跳过）" $creds["COMFLY_API_KEY"]
-if ($volcano) { $creds["VOLCANO_ENGINE_API_KEY"] = $volcano }
 if ($comfly) { $creds["COMFLY_API_KEY"] = $comfly }
 # 新版 DSH 的凭据库是 { version, refs, records } 结构；旧脚本那种整文件重写会破坏它。
 # 检测到结构就只提示、不改写（Key 请走 DSH 的 设置 -> 模型/凭据 页）。
@@ -93,54 +82,9 @@ if ($structuredCreds) {
     Write-Host "  已写入 $credFile" -ForegroundColor Green
 }
 
-# 3. 配置火山 provider（settings.yaml 追加 llm-pi-ai）
-Write-Host ""
-Write-Host "[3/6] 配置火山方舟视觉 provider（$settingsFile）" -ForegroundColor Yellow
-if (-not $EnableVolcano) {
-    Write-Host "  [已屏蔽] 跳过 llm-pi-ai.providers.volcengine 配置；恢复用 .\setup.ps1 -EnableVolcano" -ForegroundColor DarkGray
-} else {
-$settings = if (Test-Path $settingsFile) { Get-Content $settingsFile -Raw } else { "" }
-if ($settings -notmatch 'llm-pi-ai:') {
-    $volcanoSection = @"
-
-# 火山方舟视觉 provider（describe_image 看图）
-llm-pi-ai:
-  providers:
-    volcengine:
-      displayName: Volcengine
-      apiKeyEnv: VOLCANO_ENGINE_API_KEY
-      api: openai-completions
-      baseURL: https://ark.cn-beijing.volces.com/api/v3
-      models:
-        - id: doubao-seed-2-0-mini-260428
-          name: Doubao Seed 2.0 Mini
-          contextWindow: 256000
-          maxTokens: 8192
-          input: [text, image]
-"@
-    Add-Content -LiteralPath $settingsFile -Value $volcanoSection -Encoding UTF8
-    Write-Host "  已追加 llm-pi-ai.providers.volcengine" -ForegroundColor Green
-} else {
-    Write-Host "  已存在 llm-pi-ai 配置，跳过" -ForegroundColor Green
-}
-}
-
-# 4. 注册 creative_writer 的 Comfly LLM provider
-#    DSH 的 llm-pi-ai 默认「零路由」挂载：profile 的 cordis.patch.yml 不提供 provider 时，
-#    creative_writer（Gemini 4 创意写作）会直接报
-#    `no adapter registered for provider "comfly"`。这一步幂等地补齐，重复执行安全。
-Write-Host ""
-Write-Host "[4/6] 注册 Comfly LLM provider（creative_writer / Gemini 4）" -ForegroundColor Yellow
-$ensureProvider = Join-Path $PSScriptRoot "scripts\ensure-llm-provider.ps1"
-if (Test-Path $ensureProvider) {
-    & $ensureProvider
-} else {
-    Write-Host "  未找到 scripts\ensure-llm-provider.ps1，跳过（creative_writer 将不可用）" -ForegroundColor Yellow
-}
-
 # 5. 引导即梦画布 CLI 登录
 Write-Host ""
-Write-Host "[5/6] 即梦登录（生成线路，OAuth 设备授权）" -ForegroundColor Yellow
+Write-Host "[3/4] 即梦登录（生成线路，OAuth 设备授权）" -ForegroundColor Yellow
 Write-Host "  即将运行: $canvasCmd auth login" -ForegroundColor Gray
 Write-Host "  终端/浏览器会给出授权入口，请在已登录即梦账号的浏览器里完成授权。" -ForegroundColor Gray
 Write-Host "  即梦创作平台（会员/积分充值）：https://jimeng.jianying.com" -ForegroundColor Gray
@@ -155,7 +99,7 @@ if ($NonInteractive) {
 
 # 6. 安装业务技能到 $DSH_HOME/skills（DSH 技能发现根，重启后生效）
 Write-Host ""
-Write-Host "[6/6] 安装 Studio 技能到 $DSH_HOME\skills" -ForegroundColor Yellow
+Write-Host "[4/4] 安装 Studio 技能到 $DSH_HOME\skills" -ForegroundColor Yellow
 $skillRoot = Join-Path $DSH_HOME "skills"
 $srcSkills = Join-Path $PSScriptRoot "skills"
 if (Test-Path $srcSkills) {
@@ -182,12 +126,8 @@ Write-Host ""
 Write-Host "== 完成 ==" -ForegroundColor Cyan
 Write-Host "  1. 用 link / junction 安装本 bundle（见 README「安装」）。不要用 dsh plugin add：它会把依赖装进 profile，可能让 DSH 启动崩溃。"
 Write-Host "  2. 生图需 VPN 代理：按需改 cordis.patch.yml 的 proxyUrl。"
-Write-Host "  3. 重启 dsh 后即可使用 generate_image / generate_video / dreamina_canvas / creative_writer / batch_image / media_cost / skill_registry / project_pipeline / prompt_batch / video_to_gif / image_preview / split_grid_sheet 与 12 个 Studio 技能。"
-Write-Host "     （describe_image / 火山方舟通道当前已屏蔽；恢复：.\setup.ps1 -EnableVolcano + cordis.patch.yml 取消 Ws_tool-vision 注释 + 重启 dsh）" -ForegroundColor DarkGray
+Write-Host "  3. 重启 dsh 后即可使用 generate_image / generate_video / dreamina_canvas / batch_image / prompt_batch / prompt_revision / video_to_gif / image_preview / split_grid_sheet / dreamina_account。"
 Write-Host ""
 Write-Host "  官方充值与 API 管理入口：" -ForegroundColor Cyan
-if ($EnableVolcano) {
-    Write-Host "    火山方舟: 管理 https://console.volcengine.com/ark ｜ 充值 https://console.volcengine.com/finance/" -ForegroundColor Cyan
-}
 Write-Host "    Comfly:   充值 https://pay.comfly.chat/pay/ ｜ 管理 https://comfly.chat" -ForegroundColor Cyan
 Write-Host "    即梦:     https://jimeng.jianying.com（创作平台，登录后会员/积分充值）" -ForegroundColor Cyan
