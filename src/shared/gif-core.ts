@@ -12,7 +12,7 @@
  * - optional `-t` duration cap for long inputs;
  * - optional gifsicle `-O3 --careful --lossy=N` post-optimization.
  *
- * @module dsh-media-plugins/shared/gif-core
+ * @module ws-media/shared/gif-core
  */
 
 import { execFileTracked } from './exec.ts'

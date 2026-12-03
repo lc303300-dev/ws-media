@@ -1,4 +1,4 @@
-﻿# install-workspace-skills.ps1 —— 把仓库 skills/ 安装到某个技能根
+# install-workspace-skills.ps1 —— 把仓库 skills/ 安装到某个技能根
 #
 # 为什么需要：DSH 的 @deepseek-ai/dsh-skill-filesystem 按 rank 扫描技能根——
 #   rank 100  <projectRoot>/.dsh/skills      （项目级，优先级最高）

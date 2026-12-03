@@ -12,7 +12,7 @@
  * - **平台命令构造是纯函数**，可直接单测，不必真的开浏览器；
  * - **绝不阻断生成**：打开失败只作为日志事实返回，调用方不得因此失败。
  *
- * @module dsh-media-plugins/shared/canvas-browser
+ * @module ws-media/shared/canvas-browser
  */
 
 import { spawn } from 'node:child_process'

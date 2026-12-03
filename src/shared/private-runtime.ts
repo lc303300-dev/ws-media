@@ -5,7 +5,7 @@
  * normalized inputs, validation artifacts) lives under one private root
  * (default `<workspace>/.dsh-media-private/`) and never enters Git or chat.
  *
- * @module dsh-media-plugins/shared/private-runtime
+ * @module ws-media/shared/private-runtime
  */
 
 import { createHash, randomUUID } from 'node:crypto'

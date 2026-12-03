@@ -1,4 +1,4 @@
-﻿# dsh-media-plugins 安全安装（link 方式，profile 零污染）
+# ws-media 安全安装（link 方式，profile 零污染）
 #
 # 为什么不用 `dsh plugin add`：它会把插件连同依赖装进 profile 的 node_modules。
 # 本包已把 @deepseek-ai/* 全部打进 dist（不再有宿主运行时依赖），但安装形态仍应
@@ -8,10 +8,10 @@
 # 用法:
 #   powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\install-link.ps1
 #   ... -Profile desktop            # 显式指定 profile（默认自动探测）
-#   ... -RepoDir D:\dsh-media-plugins -SkipBuild
+#   ... -RepoDir D:\ws-media -SkipBuild
 [CmdletBinding()]
 param(
-    [string]$RepoUrl = 'https://github.com/lc303300-dev/dsh-media-plugins.git',
+    [string]$RepoUrl = 'https://github.com/lc303300-dev/ws-media.git',
     [string]$RepoDir = '',
     [string]$Profile = '',
     [switch]$SkipBuild
@@ -34,7 +34,7 @@ function Run([string]$Exe, [string[]]$Argv, [string]$What) {
 }
 
 $DSH_HOME = if ($env:DSH_HOME) { $env:DSH_HOME } else { Join-Path $HOME '.dsh' }
-if ([string]::IsNullOrWhiteSpace($RepoDir)) { $RepoDir = Join-Path $HOME 'dsh-media-plugins' }
+if ([string]::IsNullOrWhiteSpace($RepoDir)) { $RepoDir = Join-Path $HOME 'ws-media' }
 $RepoDir = [System.IO.Path]::GetFullPath($RepoDir)
 
 Step '1/6 前置检查'
@@ -85,7 +85,7 @@ Ok "profile: $Profile"
 Step '5/6 挂载（junction + link:）'
 $profileNm = Join-Path $profileDir 'node_modules'
 New-Item -ItemType Directory -Force -Path $profileNm | Out-Null
-$junction = Join-Path $profileNm 'dsh-media-plugins'
+$junction = Join-Path $profileNm 'ws-media'
 
 $existing = Get-Item $junction -Force -ErrorAction SilentlyContinue
 if ($existing) {
@@ -107,11 +107,11 @@ $linkSpec = 'link:' + ($RepoDir -replace '\\', '/')
 if (-not $pkg.dsh) { $pkg | Add-Member -NotePropertyName dsh -NotePropertyValue ([pscustomobject]@{ profile = [pscustomobject]@{ bundles = @() } }) -Force }
 $bundles = @($pkg.dsh.profile.bundles)
 
-$needLink = ($pkg.dependencies.'dsh-media-plugins' -ne $linkSpec)
-$needBundle = ($bundles -notcontains 'dsh-media-plugins')
+$needLink = ($pkg.dependencies.'ws-media' -ne $linkSpec)
+$needBundle = ($bundles -notcontains 'ws-media')
 if ($needLink -or $needBundle) {
-    $pkg.dependencies | Add-Member -NotePropertyName 'dsh-media-plugins' -NotePropertyValue $linkSpec -Force
-    if ($needBundle) { $pkg.dsh.profile.bundles = @($bundles + 'dsh-media-plugins') }
+    $pkg.dependencies | Add-Member -NotePropertyName 'ws-media' -NotePropertyValue $linkSpec -Force
+    if ($needBundle) { $pkg.dsh.profile.bundles = @($bundles + 'ws-media') }
     # 用 node 序列化以保持 2 空格缩进（PowerShell 5.1 的 ConvertTo-Json 会输出 4 空格 + 奇特对齐）。
     # 全部经临时文件传递，避免把 JSON 塞进命令行转义。
     $tmpJson = Join-Path $env:TEMP ("dsh-profile-" + [guid]::NewGuid().ToString('N') + ".json")

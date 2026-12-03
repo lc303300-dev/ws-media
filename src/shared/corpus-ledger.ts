@@ -17,7 +17,7 @@
  * still a valid credential (whether the corpus covers a topic is a different
  * question from whether a search was performed).
  *
- * @module dsh-media-plugins/shared/corpus-ledger
+ * @module ws-media/shared/corpus-ledger
  */
 
 import { createHash } from 'node:crypto'

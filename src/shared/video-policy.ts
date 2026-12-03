@@ -19,7 +19,7 @@
  * 实时规格（比例/分辨率/时长/参考上限）以 `model list` 下发为准，本文件的
  * `ModelLimits` 只在拿不到目录时兜底（见 `limitsFor`）。
  *
- * @module dsh-media-plugins/shared/video-policy
+ * @module ws-media/shared/video-policy
  */
 
 export const VIDEO_EXECUTION_MODES = ['production', 'production_submit_only'] as const

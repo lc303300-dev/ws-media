@@ -1,4 +1,4 @@
-# dsh-media-plugins 组合层：注册媒体工具。
+# ws-media 组合层：注册媒体工具。
 #
 # 本包只提供媒体能力：图片/视频的生成与处理，以及写这些媒体提示词的技能。
 # 任何 Agent 定制能力（创作代理、看图代理、费用统计、部署自检、Skill 治理）
@@ -16,7 +16,7 @@
 # - 所有任务/锁/日志/项目状态写入 <workspace>/.dsh-media-private/。
 - insert:
     - id: Ws_tool-image-gen
-      name: dsh-media-plugins/Ws_tool-image-gen
+      name: ws-media/Ws_tool-image-gen
       config:
         # Comfly 需要 VPN 代理；按本机代理端口修改。
         proxyUrl: 'http://127.0.0.1:7897'
@@ -27,7 +27,7 @@
         taskTimeoutMs: 300000
 
     - id: Ws_tool-video-gen
-      name: dsh-media-plugins/Ws_tool-video-gen
+      name: ws-media/Ws_tool-video-gen
       config:
         # 生产通道默认：seedance_2.5 / 480p（即梦画布 CLI canonical 名）。
         model: 'seedance_2.5'
@@ -44,13 +44,13 @@
         videoCapacity: 10
 
     - id: Ws_tool-prompt-batch
-      name: dsh-media-plugins/Ws_tool-prompt-batch
+      name: ws-media/Ws_tool-prompt-batch
 
     - id: Ws_tool-revision
-      name: dsh-media-plugins/Ws_tool-revision
+      name: ws-media/Ws_tool-revision
 
     - id: Ws_tool-batch-image
-      name: dsh-media-plugins/Ws_tool-batch-image
+      name: ws-media/Ws_tool-batch-image
       config:
         proxyUrl: 'http://127.0.0.1:7897'
         # 同 generate_image：上游慢时把单张预算从 90 s 放宽到 300 s，
@@ -59,13 +59,13 @@
         taskTimeoutMs: 300000
 
     - id: Ws_tool-video-to-gif
-      name: dsh-media-plugins/Ws_tool-video-to-gif
+      name: ws-media/Ws_tool-video-to-gif
 
     - id: Ws_tool-preview
-      name: dsh-media-plugins/Ws_tool-preview
+      name: ws-media/Ws_tool-preview
 
     - id: Ws_tool-grid-split
-      name: dsh-media-plugins/Ws_tool-grid-split
+      name: ws-media/Ws_tool-grid-split
 
     # 即梦账号切换：新旧两个 CLI 各持一份独立登录态，都在
     # HKCU\Software\BytedAuthClient\keychain 下（DPAPI 值）——
@@ -74,11 +74,11 @@
     # 用 dreamina_account 保存/切换账号时会同时切换两边；设为管线默认后，
     # generate_video / generate_image / batch_image 在调用 CLI 前会自动确保默认账号激活。
     - id: Ws_tool-dreamina-account
-      name: dsh-media-plugins/Ws_tool-dreamina-account
+      name: ws-media/Ws_tool-dreamina-account
 
     # 即梦画布 CLI 通用能力入口（对齐官方完整命令面：catalog / voice / canvas /
     # node（含 text·element·timeline·upscale）/ operation / resource / schema）。
     # 付费门内置：--run、node run、node upscale 必须显式带 credit_ceiling 或
     # credit_token，否则拒绝执行。
     - id: Ws_tool-canvas
-      name: dsh-media-plugins/Ws_tool-canvas
+      name: ws-media/Ws_tool-canvas

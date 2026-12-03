@@ -1,4 +1,4 @@
-﻿# AGENTS.md
+# AGENTS.md
 
 DSH 媒体能力包。一次安装提供 10 个工具与 18 个技能：只做图片/视频的生成与处理，
 以及写这些媒体提示词的技能。**本包不含任何 Agent 定制能力**（创作代理、看图代理、
@@ -42,7 +42,7 @@ pnpm build   # tsdown：src/*.ts -> dist/*.js（profile 用 link: 安装，改�
 pnpm test    # node --test（离线单测）
 ```
 
-工具通过 npm 子路径加载（`dsh-media-plugins/tool-vision` 等），`package.json` 的 `exports`
+工具通过 npm 子路径加载（`ws-media/tool-vision` 等），`package.json` 的 `exports`
 已指向 `dist/`。不要在根目录放构建产物——`dist/` 已 gitignore。
 
 ## 资产路径

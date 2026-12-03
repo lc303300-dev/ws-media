@@ -8,7 +8,7 @@
  *
  * 因此**任何面向 DSH 的工具返回值都应经过 `jsonSafe`**。
  *
- * @module dsh-media-plugins/shared/json-safe
+ * @module ws-media/shared/json-safe
  */
 
 /** 递归剔除 `undefined` 键（数组保序，其余类型原样返回）。 */

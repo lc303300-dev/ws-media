@@ -1,5 +1,5 @@
-// dsh-media-plugins 包入口：按名字 re-export 各工具入口。
-// 组合文件通过子路径（dsh-media-plugins/tool-image-gen 等）引用它们，
+// ws-media 包入口：按名字 re-export 各工具入口。
+// 组合文件通过子路径（ws-media/tool-image-gen 等）引用它们，
 // 这个 index 只是为了满足包的 main 入口并便于整体 import。
 // 由 tsdown 构建到 dist/index.js。
 //

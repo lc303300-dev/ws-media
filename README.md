@@ -1,4 +1,4 @@
-﻿# dsh-media-plugins
+# ws-media
 
 DSH 媒体能力包（bundle）：只做图片/视频的生成与处理，以及写这些媒体提示词的技能。一次安装带来 10 个工具与 18 个技能：
 
@@ -60,20 +60,20 @@ dreamina_account command=default name=ISUN                  # 设为管线默认
 ### 推荐：link 安装（profile 零污染）
 
 ```sh
-git clone https://github.com/lc303300-dev/dsh-media-plugins.git <代码目录>
+git clone https://github.com/lc303300-dev/ws-media.git <代码目录>
 cd <代码目录> && pnpm install && pnpm build
 ```
 
 把仓库挂进 profile（Windows 用 junction，等价于 `link:`）：
 
 ```powershell
-New-Item -ItemType Junction -Path "$env:USERPROFILE\.dsh\profiles\<profile>\node_modules\dsh-media-plugins" -Target <代码目录>
+New-Item -ItemType Junction -Path "$env:USERPROFILE\.dsh\profiles\<profile>\node_modules\ws-media" -Target <代码目录>
 ```
 
 再编辑 `$DSH_HOME\profiles\<profile>\package.json`：
 
-- `dependencies` 加 `"dsh-media-plugins": "link:<代码目录，正斜杠>"`
-- `dsh.profile.bundles` 加 `"dsh-media-plugins"`
+- `dependencies` 加 `"ws-media": "link:<代码目录，正斜杠>"`
+- `dsh.profile.bundles` 加 `"ws-media"`
 
 **装完必须自检**——判据是"有没有**可读**的宿主副本"，不是"目录在不在"：
 
@@ -92,13 +92,13 @@ $scope = "$env:USERPROFILE\.dsh\profiles\<profile>\node_modules\@deepseek-ai"
 ### 不推荐：npm / tarball（仍会写进 profile）
 
 ```sh
-dsh plugin --profile <name> add dsh-media-plugins                # npm
-dsh plugin --profile <name> add ./dsh-media-plugins-0.3.2.tgz    # tarball
+dsh plugin --profile <name> add ws-media                # npm
+dsh plugin --profile <name> add ./ws-media-0.3.2.tgz    # tarball
 ```
 
 装完同样跑上面那条自检；计数大于 0（存在可读副本）才需要立刻改名移走并冷启动。
 
-安装后 `dsh --profile <name> --dump-config` 应看到 `dsh-media-plugins` 层及其全部工具。
+安装后 `dsh --profile <name> --dump-config` 应看到 `ws-media` 层及其全部工具。
 
 
 ## 前置准备

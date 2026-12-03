@@ -1,10 +1,10 @@
 {
-  "name": "dsh-media-plugins",
+  "name": "ws-media",
   "version": "0.3.2",
   "description": "DSH 媒体能力包：只做图片/视频的生成与处理，以及写这些媒体提示词的技能。generate_image（统一媒体路由器）、batch_image（确定性批量调度器）、generate_video（即梦 Seedance，含 launch-gate 扣费门）、dreamina_canvas（即梦画布 CLI 完整命令面，含 credit_ceiling 扣费门）、dreamina_account（即梦 CLI 多账号切换）、split_grid_sheet（九宫格拆格）、video_to_gif（FFmpeg 双遍）、image_preview（1920px 预览）、prompt_batch（批次/预览/审阅页）、prompt_revision（提示词语料检索与修订）。本包不含任何 Agent 定制能力。",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/lc303300-dev/dsh-media-plugins.git"
+    "url": "git+https://github.com/lc303300-dev/ws-media.git"
   },
   "type": "module",
   "main": "./dist/index.js",

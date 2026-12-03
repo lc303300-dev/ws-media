@@ -1,4 +1,4 @@
-﻿# dsh-media-plugins 一键部署（对应 Codex new-machine-deploy/bootstrap-new-machine）
+# ws-media 一键部署（对应 Codex new-machine-deploy/bootstrap-new-machine）
 # 用法: powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\deploy.ps1 [-SkipBuild] [-SkipSetup] [-SkipVerify]
 [CmdletBinding()]
 param(
@@ -9,7 +9,7 @@ param(
 $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent $PSScriptRoot
 
-Write-Host "== dsh-media-plugins deploy ==" -ForegroundColor Cyan
+Write-Host "== ws-media deploy ==" -ForegroundColor Cyan
 
 # 1. 前置命令检查
 foreach ($command in @("git", "node", "pnpm", "powershell.exe")) {

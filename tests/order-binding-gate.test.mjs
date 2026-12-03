@@ -1,4 +1,4 @@
-﻿/**
+/**
  * Order-binding gate — tool-level tests.
  *
  * Official 即梦 samples number references by the SOURCE file name

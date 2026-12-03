@@ -1,4 +1,4 @@
-﻿/**
+/**
  * Corpus credential hard gate — tool-level tests.
  *
  * `prompt_revision search_corpus` issues a single-use credential and

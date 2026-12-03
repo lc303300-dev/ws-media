@@ -1,4 +1,4 @@
-﻿# dsh-media-plugins 部署验证（对应 Codex verify-deployment.ps1；运行时详情另见 media_status verify）
+# ws-media 部署验证（对应 Codex verify-deployment.ps1；运行时详情另见 media_status verify）
 # 用法: powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\verify-deployment.ps1 [-RepositoryRoot <path>]
 [CmdletBinding()]
 param(

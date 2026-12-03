@@ -29,14 +29,14 @@
 > 脚本内 `import { evaluatePluginCompatibility, getDshRuntimeVersion } from 'file:///D:/AI/DeepSeek Harness/resources/app.asar/dsh/node_modules/@deepseek-ai/dsh-app-boot/lib/index.js'`，
 > 用它读 `package.json`。返回 `undefined` = 兼容；返回对象（带 `requirements`）= 该行会被禁用。
 >
-> **部署注意（第二条坑，2026-10-18 踩到）**：profile 的 `node_modules/dsh-media-plugins` 必须是**指向本仓库的链接**
+> **部署注意（第二条坑，2026-10-18 踩到）**：profile 的 `node_modules/ws-media` 必须是**指向本仓库的链接**
 > （pnpm 的 symlink，或 `mklink /J` junction）。曾用 robocopy 把插件复制成真实目录 —— 这会把 pnpm 的 symlink 拓扑压平
 > （`.pnpm` 里的依赖链接变成真实目录），运行时 `sharp` / `@deepseek-ai/schemastery` 找不到自己的间接依赖
 > （`Cannot find package 'detect-libc'` / `'@deepseek-ai/cosmokit'`）。链接模式下改 `package.json` / `cordis.patch.yml`
 > 无需同步；若必须复制，请整体保留 `.pnpm` 的 symlink 结构，或在 profile 里重跑 pnpm install 重建链接。
 >
 > **升级 dsh 后**：上界已放开，不再因版本号禁用；但插件仍可能因宿主 API 变化而运行时报错。应急手段：在 profile 的
-> `compatibility.json` 写 `{ "dsh-media-plugins@<版本>": ["<dsh 版本>"] }`（exact 版本；**缺文件 = 不授权**），或
+> `compatibility.json` 写 `{ "ws-media@<版本>": ["<dsh 版本>"] }`（exact 版本；**缺文件 = 不授权**），或
 > `dsh plugin allow-version --accept-risk`；要恢复旧的门禁语义就 `git revert` 放开上界的那次提交。
 
 ## 依赖打包（2026-10-29，根治安装期启动崩溃）

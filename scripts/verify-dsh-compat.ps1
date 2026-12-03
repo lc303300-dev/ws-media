@@ -15,4 +15,4 @@ foreach ($path in @($source, $dist)) {
   if ($text -match 'required\s*:') { throw "Unsupported output-schema required field remains in $path" }
 }
 
-Write-Output 'dsh-media-plugins compatibility check passed.'
+Write-Output 'ws-media compatibility check passed.'

@@ -1,4 +1,4 @@
-﻿# dsh-media-plugins 安装引导
+# ws-media 安装引导
 # 用法: powershell -NoProfile -ExecutionPolicy Bypass -File .\setup.ps1
 #
 # 只做四件事：检查即梦画布 CLI → 写 API Key → 引导即梦登录 → 安装技能。
@@ -16,7 +16,7 @@ $DSH_HOME = if ($env:DSH_HOME) { $env:DSH_HOME } else { Join-Path $HOME ".dsh" }
 $credFile = Join-Path $DSH_HOME ".credentials.yaml"
 $settingsFile = Join-Path $DSH_HOME "settings.yaml"
 
-Write-Host "== dsh-media-plugins setup ==" -ForegroundColor Cyan
+Write-Host "== ws-media setup ==" -ForegroundColor Cyan
 
 # 1. 确保即梦画布 CLI（dreamina-canvas）可用
 #    旧 `dreamina` CLI 自 2026-11 起停止维护，仓库已完全迁移到画布 CLI，不再随包分发旧二进制。

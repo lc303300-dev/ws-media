@@ -4,7 +4,7 @@
  * and provider-input staging. Originals are never overwritten; staged copies
  * go into the private runtime.
  *
- * @module dsh-media-plugins/shared/image-ops
+ * @module ws-media/shared/image-ops
  */
 
 import sharp from 'sharp'

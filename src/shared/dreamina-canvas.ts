@@ -23,7 +23,7 @@
  * - 引用写法 `--ref node:<nodeId>`（跟随最新产物）或 `--ref res:<uuid>`（冻结素材）；
  * - 产物取回 `resource download <resourceId> --output <dir>`（实测视频同样可下）。
  *
- * @module dsh-media-plugins/shared/dreamina-canvas
+ * @module ws-media/shared/dreamina-canvas
  */
 
 import { createHash } from 'node:crypto'

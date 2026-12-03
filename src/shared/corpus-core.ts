@@ -4,7 +4,7 @@
  * keep full provenance, and source model/version is metadata only — it must
  * never select the runtime generation model. Revision usage caps at 10.
  *
- * @module dsh-media-plugins/shared/corpus-core
+ * @module ws-media/shared/corpus-core
  */
 
 import { readFileSync } from 'node:fs'

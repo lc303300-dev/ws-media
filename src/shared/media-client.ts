@@ -4,7 +4,7 @@
  * HTTP entry the image adapters and the batch scheduler both use, so the
  * paid call path stays centralized (no per-tool HTTP drift).
  *
- * @module dsh-media-plugins/shared/media-client
+ * @module ws-media/shared/media-client
  */
 
 import { fetch, ProxyAgent, type Dispatcher } from 'undici'

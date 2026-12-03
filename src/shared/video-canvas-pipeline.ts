@@ -29,7 +29,7 @@
  *   自动生成时（工具层 auto_start=true）才进入报价/批准/运行段。
  * - 每个任务独占自己的下载目录，落地产物只从该目录取，避免张冠李戴。
  *
- * @module dsh-media-plugins/shared/video-canvas-pipeline
+ * @module ws-media/shared/video-canvas-pipeline
  */
 
 import { basename, join } from 'node:path'

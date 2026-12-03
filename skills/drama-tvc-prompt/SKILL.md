@@ -1,4 +1,4 @@
-﻿---
+---
 name: drama-tvc-prompt
 description: >
   短剧 / 剧情 TVC 的**规则库与方法论**（2026-11-17 起定位调整：不直接执行，执行走 `drama-mode` 短剧技能集）。

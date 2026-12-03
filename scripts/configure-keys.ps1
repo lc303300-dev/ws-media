@@ -1,4 +1,4 @@
-﻿# 隐藏式配置 API Key（对应 Codex configure-api-key.ps1）：把 Key 写入 $DSH_HOME/.credentials.yaml，
+# 隐藏式配置 API Key（对应 Codex configure-api-key.ps1）：把 Key 写入 $DSH_HOME/.credentials.yaml，
 # 不回显值。已有条目保留；同名覆盖。用法:
 #   powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\configure-keys.ps1 -ComflyKey xxx -VolcanoKey yyy
 # 未传的 Key 从同名环境变量读取（COMFLY_API_KEY / VOLCANO_ENGINE_API_KEY）。

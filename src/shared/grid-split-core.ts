@@ -19,7 +19,7 @@
  * gutter pixel leaks into a panel — this is what fixes off-by-N crops when a
  * model renders rows of unequal height.
  *
- * @module dsh-media-plugins/shared/grid-split-core
+ * @module ws-media/shared/grid-split-core
  */
 
 import sharp from 'sharp'

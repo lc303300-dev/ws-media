@@ -11,7 +11,7 @@
  * - the classifier never rewrites prompts, never searches the corpus, never
  *   submits media.
  *
- * @module dsh-media-plugins/shared/revision-core
+ * @module ws-media/shared/revision-core
  */
 
 import { createHash } from 'node:crypto'

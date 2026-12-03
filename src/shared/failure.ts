@@ -16,7 +16,7 @@
  *   the dispatch deadline is built on — retrying would break that math.
  *   See STOP_CLASSES.
  *
- * @module dsh-media-plugins/shared/failure
+ * @module ws-media/shared/failure
  */
 
 /** Stable failure classes used across routers, adapters and task stores. */

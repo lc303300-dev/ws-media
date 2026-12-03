@@ -19,7 +19,7 @@
  *
  * State lives in <privateRoot>/launch-gate/state.json (never in Git).
  *
- * @module dsh-media-plugins/shared/launch-gate
+ * @module ws-media/shared/launch-gate
  */
 
 import { randomUUID } from 'node:crypto'

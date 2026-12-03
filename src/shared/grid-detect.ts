@@ -25,7 +25,7 @@
  *
  * No upscaling is performed: panels are exact crops of the source resolution.
  *
- * @module dsh-media-plugins/shared/grid-detect
+ * @module ws-media/shared/grid-detect
  */
 
 import sharp from 'sharp'

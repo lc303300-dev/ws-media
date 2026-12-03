@@ -4,7 +4,7 @@
  * The 8 image ratios and 6 video ratios are declared once here and imported
  * by each consumer to prevent drift.
  *
- * @module dsh-media-plugins/shared/ratios
+ * @module ws-media/shared/ratios
  */
 
 /** Image output ratios (8 values; contract: never infer, never extend). */

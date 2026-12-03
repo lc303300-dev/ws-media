@@ -7,7 +7,7 @@
  * submit_id. Higher layers guarantee the directory is task-isolated; this
  * module guarantees the filename/validity ordering.
  *
- * @module dsh-media-plugins/shared/video-pipeline
+ * @module ws-media/shared/video-pipeline
  */
 
 export const VIDEO_FILE_EXTENSIONS = ['.mp4', '.mov', '.webm', '.mkv', '.avi', '.m4v'] as const

@@ -1,4 +1,4 @@
-﻿# release.ps1 —— dsh-media-plugins 一键发布流水线：
+# release.ps1 —— ws-media 一键发布流水线：
 #   build -> test(0 fail 门) -> 版本 bump -> pack tgz -> 技能同步 ~/.dsh/skills
 #   -> git commit + tag -> push origin main --tags
 #
@@ -85,12 +85,12 @@ if (-not $DryRun) {
 # 4. pack
 if (-not $SkipPack) {
     Step '打包 tgz'
-    if ($DryRun) { Info "  [dry] npm pack (=> dsh-media-plugins-$Version.tgz)" } else {
+    if ($DryRun) { Info "  [dry] npm pack (=> ws-media-$Version.tgz)" } else {
         Push-Location $root
-        Get-ChildItem "$root\dsh-media-plugins-*.tgz" -ErrorAction SilentlyContinue | Remove-Item -Force
+        Get-ChildItem "$root\ws-media-*.tgz" -ErrorAction SilentlyContinue | Remove-Item -Force
         npm pack 2>&1 | Select-Object -Last 3 | Out-Host
         Pop-Location
-        Info "已生成 dsh-media-plugins-$Version.tgz"
+        Info "已生成 ws-media-$Version.tgz"
     }
 }
 

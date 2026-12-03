@@ -15,7 +15,7 @@
  *   no retry); only landed successes are collected;
  * - stable job key prevents re-submitting the same candidate.
  *
- * @module dsh-media-plugins/shared/batch-core
+ * @module ws-media/shared/batch-core
  */
 
 import { createHash } from 'node:crypto'

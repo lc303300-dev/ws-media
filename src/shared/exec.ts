@@ -11,7 +11,7 @@
  *
  * 注意：每个 CLI 调用都自带 `timeout`，本身不会无限期挂起进程。
  *
- * @module dsh-media-plugins/shared/exec
+ * @module ws-media/shared/exec
  */
 
 import { execFile, type ExecFileOptions } from 'node:child_process'

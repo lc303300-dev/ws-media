@@ -1,4 +1,4 @@
-﻿# check-upstream.ps1 —— 一键检查 Codex_Wsstudio 上游更新，并按模块映射提示
+# check-upstream.ps1 —— 一键检查 Codex_Wsstudio 上游更新，并按模块映射提示
 # 哪些 DSH 文件可能需要对齐。
 #
 # 用法:

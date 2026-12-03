@@ -23,7 +23,7 @@
  *   runs, there is no cross-route fallback, and unknown/disabled routes are
  *   rejected as input_error before any paid call.
  *
- * @module dsh-media-plugins/shared/adapters
+ * @module ws-media/shared/adapters
  */
 
 import { execFile } from 'node:child_process'

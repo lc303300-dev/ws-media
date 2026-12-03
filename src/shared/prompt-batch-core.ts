@@ -3,7 +3,7 @@
  * the `prompt_batch` tool and the offline acceptance script so the HTML contract
  * is tested in both places.
  *
- * @module dsh-media-plugins/shared/prompt-batch-core
+ * @module ws-media/shared/prompt-batch-core
  */
 
 import { reviewPickHtml, reviewToolbarHtml, reviewUiScriptHtml, reviewUiStyleHtml } from './review-ui.ts'

@@ -1,6 +1,6 @@
-﻿<#
+<#
 .SYNOPSIS
-  从远端把 dsh-media-plugins 更新到最新（含「即梦画布 CLI（dreamina-canvas）替换旧 dreamina CLI」这次迁移），
+  从远端把 ws-media 更新到最新（含「即梦画布 CLI（dreamina-canvas）替换旧 dreamina CLI」这次迁移），
   并完成依赖安装、构建、测试、画布 CLI 就绪检查与登录引导。
 
 .DESCRIPTION
@@ -19,7 +19,7 @@
     pwsh -File .\scripts\update-from-remote.ps1                      # 有 pwsh 时同样可用
 
   全新电脑（连仓库都没有）：
-    irm https://raw.githubusercontent.com/lc303300-dev/dsh-media-plugins/main/scripts/update-from-remote.ps1 | iex
+    irm https://raw.githubusercontent.com/lc303300-dev/ws-media/main/scripts/update-from-remote.ps1 | iex
 
 .NOTES
   - 不触碰任何凭证：不读、不写、不上传 token / keychain。
@@ -29,7 +29,7 @@
 #>
 [CmdletBinding()]
 param(
-    [string]$RepoUrl = 'https://github.com/lc303300-dev/dsh-media-plugins.git',
+    [string]$RepoUrl = 'https://github.com/lc303300-dev/ws-media.git',
     [string]$Branch = 'main',
     [string]$RepoDir = '',
     [switch]$SkipInstall,
@@ -40,7 +40,7 @@ param(
 
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
-if ([string]::IsNullOrWhiteSpace($RepoDir)) { $RepoDir = Join-Path $HOME 'dsh-media-plugins' }
+if ([string]::IsNullOrWhiteSpace($RepoDir)) { $RepoDir = Join-Path $HOME 'ws-media' }
 $RepoDir = [System.IO.Path]::GetFullPath($RepoDir)
 
 function Step([string]$Text) { Write-Host ""; Write-Host "== $Text ==" -ForegroundColor Cyan }
@@ -63,7 +63,7 @@ function Capture([string]$Exe, [string[]]$Argv) {
     finally { $ErrorActionPreference = $previous }
 }
 
-Write-Host "== dsh-media-plugins 远端更新 ==" -ForegroundColor Cyan
+Write-Host "== ws-media 远端更新 ==" -ForegroundColor Cyan
 Write-Host "  repo   : $RepoUrl"
 Write-Host "  branch : $Branch"
 Write-Host "  target : $RepoDir"

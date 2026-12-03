@@ -1,4 +1,4 @@
-﻿# 创意 Manifest（一次调用完成整片创意内容）
+# 创意 Manifest（一次调用完成整片创意内容）
 
 > **统一契约（2026-10-21）**：本文件是 `video-director-prompt/references/creative-brief-contract.md`
 > 的**整片批处理特化**。通用字段（`materials` / `facts` / `shots` / `constraints` / `output` / `acceptance`）、

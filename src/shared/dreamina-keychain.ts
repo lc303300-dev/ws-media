@@ -29,7 +29,7 @@
  * user, so a saved account can only be replayed by the same Windows user on the
  * same machine — which is exactly the supported scenario.
  *
- * @module dsh-media-plugins/shared/dreamina-keychain
+ * @module ws-media/shared/dreamina-keychain
  */
 
 import { execFile } from 'node:child_process'

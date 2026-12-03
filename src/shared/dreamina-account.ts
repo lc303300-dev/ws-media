@@ -16,7 +16,7 @@
  * Nothing here is a plaintext credential: the stored material is the same
  * DPAPI-protected blob the CLI itself keeps in the registry.
  *
- * @module dsh-media-plugins/shared/dreamina-account
+ * @module ws-media/shared/dreamina-account
  */
 
 import { createHash } from 'node:crypto'

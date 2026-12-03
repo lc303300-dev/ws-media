@@ -8,7 +8,7 @@
  * owns `package.json`, so the same code works whether it runs from `dist/`,
  * `src/` or `src/shared/`.
  *
- * @module dsh-media-plugins/shared/pkg-root
+ * @module ws-media/shared/pkg-root
  */
 
 import { existsSync } from 'node:fs'

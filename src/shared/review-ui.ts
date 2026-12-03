@@ -21,7 +21,7 @@
  * `reviewUiStyleHtml()` goes in `<head>`, `reviewToolbarHtml()` where the bar
  * belongs and `reviewUiScriptHtml()` at the end of `<body>`.
  *
- * @module dsh-media-plugins/shared/review-ui
+ * @module ws-media/shared/review-ui
  */
 
 /** Minimal HTML text escaping for values interpolated into a page. */
