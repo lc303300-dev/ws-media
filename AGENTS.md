@@ -12,6 +12,7 @@ DSH 媒体能力包。一次安装提供 10 个工具与 18 个技能：只做�
 | 各工具的参数语义与硬门（batch_image / 视频提交 / 画布） | [`docs/tool-contracts.md`](docs/tool-contracts.md) |
 | 画布操作、画板制片流程、账号切换、踩坑 | [`docs/operations.md`](docs/operations.md) |
 | 能力怎么用（按任务） | `skills/*/SKILL.md` |
+| **工作区结构、多 Agent 共用、跨机器迁移** | [`docs/workspace-layout.md`](docs/workspace-layout.md) |
 
 **本文件只保留「在这个仓库里怎么工作」：结构、构建、调整约定。** 功能细节一律不在本文件展开——
 写在这里等于让它和代码漂移（2026-11-24 曾实际发生：AGENTS.md 写 4–10 秒 / 2–4 镜 / 测试通道，
@@ -29,7 +30,7 @@ DSH 媒体能力包。一次安装提供 10 个工具与 18 个技能：只做�
 - `src/tool-*.ts` — 工具入口（每个工具一个文件，对应 cordis.patch.yml 里的一行）。
 - `src/shared/*.ts` — 纯领域逻辑（无 DSH/供应商依赖），由各工具共享，tsdown 会抽成共享 chunk。
 - `src/index.ts` — 包入口，按名 re-export 所有工具，构建产物 `dist/index.js`（满足 `main`）。
-- `refs/` — 数据资产：skill 模板、seedance-forge 语料（`forge-index.jsonl`）、正式图片 Skill 库。
+- `refs/` — 数据资产：`forge-index.jsonl`（2477 条语料）、`forge-NOTICE.md`（来源声明）、`director-corpus.md`（提示词管线规则）、`first-frame-rules.md`（首帧规则）。
 - `skills/` — 随包安装到 `$DSH_HOME\skills\<技能名>` 的 Studio 技能 Markdown。
 - `scripts/` — 部署/校验/发布/任务开始检查等 PowerShell 脚本。
 - `tests/` — `node --test` 离线单测（`.mjs`，直接从 `src/*.ts` 导入）。
@@ -42,7 +43,7 @@ pnpm build   # tsdown：src/*.ts -> dist/*.js（profile 用 link: 安装，改�
 pnpm test    # node --test（离线单测）
 ```
 
-工具通过 npm 子路径加载（`ws-media/tool-vision` 等），`package.json` 的 `exports`
+工具通过 npm 子路径加载（`ws-media/tool-image-gen` 等），`package.json` 的 `exports`
 已指向 `dist/`。不要在根目录放构建产物——`dist/` 已 gitignore。
 
 ## 资产路径

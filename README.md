@@ -143,7 +143,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\install-workspace-
 
 # 指定工作目录、只装短剧技能集
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\install-workspace-skills.ps1 `
-  -Workspace D:\某项目 -Skills drama-mode,drama-diagnose,drama-dialogue,drama-director-script,drama-exec-script,drama-style-pack,drama-prompt,drama-shoot,drama-tvc-prompt
+  -Workspace <工作区> -Skills drama-mode,drama-diagnose,drama-dialogue,drama-director-script,drama-exec-script,drama-style-pack,drama-prompt,drama-shoot,drama-tvc-prompt
 
 # 先看会做什么；-Mirror 会删掉目标端「源里没有」的技能目录（危险，默认关闭）
 ... -DryRun
@@ -172,11 +172,11 @@ DSH 的 `dsh-skill-filesystem` 按 rank 扫描技能根：
 generate_image(prompt="一只戴红围巾的橘猫", image_ratio="1:1", output="outputs/cat.png")
 generate_video(prompt="夜晚的未来城市，镜头缓慢推进", duration=8, ratio="16:9")
 generate_video(prompt="根据参考视频运镜，配合音乐节奏将静态图转为动态视频",
-               images=["D:\\素材\\主图.png"], videos=["D:\\素材\\运镜参考.mp4"],
-               audios=["D:\\素材\\音乐.mp3"], duration=8, model_version="2.5")
-prompt_batch(command="init_batch", materials=["D:\\素材\\a.png", "D:\\素材\\b.png"], duration=8)
+               images=["<素材>/主图.png"], videos=["<素材>/运镜参考.mp4"],
+               audios=["<素材>/音乐.mp3"], duration=8, model_version="2.5")
+prompt_batch(command="init_batch", materials=["<素材>/a.png", "<素材>/b.png"], duration=8)
 batch_image(command="start", manifest={groups:[{id:"g1",prompt:"橘猫",candidates:4,image_ratio:"1:1"}]})
-video_to_gif(video="D:\\out\\clip.mp4")
+video_to_gif(video="<输出>/clip.mp4")
 ```
 
 ## 生成启动门（视频必须人工批准）

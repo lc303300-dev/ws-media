@@ -8,7 +8,7 @@
 # 用法:
 #   powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\install-link.ps1
 #   ... -Profile desktop            # 显式指定 profile（默认自动探测）
-#   ... -RepoDir D:\ws-media -SkipBuild
+#   ... -RepoDir <代码目录> -SkipBuild
 [CmdletBinding()]
 param(
     [string]$RepoUrl = 'https://github.com/lc303300-dev/ws-media.git',

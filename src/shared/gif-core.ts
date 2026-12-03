@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Video→GIF domain (Codex_Gif rebuild, all-JS): ffmpeg two-pass
  * palettegen/paletteuse with a staged quality search (width/FPS/dither),
  * a size budget, optional denoise/anti-moire/color tuning and optional
@@ -127,9 +127,6 @@ export async function resolveFfmpeg(explicit?: string): Promise<string | undefin
     explicit,
     process.env.FFMPEG_PATH,
     'ffmpeg',
-    'C:\\Program Files\\oopz\\ffmpeg.exe',
-    'C:\\Program Files\\Topaz Labs LLC\\Topaz Video\\ffmpeg.exe',
-    'C:\\Program Files\\Virtual Desktop Streamer\\ffmpeg.exe',
   ].filter((p): p is string => Boolean(p))
   for (const candidate of candidates) {
     try {

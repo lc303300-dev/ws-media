@@ -7,7 +7,7 @@
 #
 # Usage:
 #   .\new-dsh-plugin.ps1 -Name dsh-my-plugin -Tool my_tool
-#   .\new-dsh-plugin.ps1 -Name dsh-foo -Tool bar -Out D:\work
+#   .\new-dsh-plugin.ps1 -Name dsh-foo -Tool bar -Out <输出目录>
 param(
     [Parameter(Mandatory = $true)]
     [string]$Name,          # package (bundle) name, e.g. dsh-hello-plugin

@@ -9,7 +9,7 @@
 #
 # 用法：
 #   .\scripts\install-canvas-guard.ps1                 # 默认 ~/bin
-#   .\scripts\install-canvas-guard.ps1 -CanvasDir "D:\tools"
+#   .\scripts\install-canvas-guard.ps1 -CanvasDir "<工具目录>"
 #   .\scripts\install-canvas-guard.ps1 -Revert         # 卸载（恢复原名）
 
 param(

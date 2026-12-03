@@ -8,7 +8,7 @@
 # fresh build + restart of `dsh web`.
 #
 # Usage (from a PowerShell prompt):
-#   .\scripts\apply-dsh-cost-window.ps1 -HarnessPath D:\AI\DeepseekHarness
+#   .\scripts\apply-dsh-cost-window.ps1 -HarnessPath <你的 dsh 源码 checkout>
 #
 # Steps:
 #   1. git apply the patch (fails loudly if already applied / wrong harness version)

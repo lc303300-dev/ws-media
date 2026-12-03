@@ -58,7 +58,7 @@ if ($canvasFound) { Write-Host "  OK   dreamina-canvas: $canvasFound" }
 else { $errors.Add("dreamina-canvas not found (install: irm https://jimeng.jianying.com/canvas-cli/install.ps1 | iex)") }
 $ffmpegFound = $false
 try { $null = Get-Command ffmpeg -ErrorAction Stop; $ffmpegFound = $true } catch {
-    if (Test-Path "C:\Program Files\oopz\ffmpeg.exe") { $ffmpegFound = $true }
+    if ($env:FFMPEG_PATH -and (Test-Path $env:FFMPEG_PATH -ErrorAction SilentlyContinue)) { $ffmpegFound = $true }
 }
 if (-not $ffmpegFound) { $errors.Add("ffmpeg not found (set FFMPEG_PATH or install)") }
 

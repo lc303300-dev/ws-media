@@ -152,7 +152,7 @@
 
 - **每批出图都必须交付审阅页**（`.html`，图片内嵌、逐张可勾选、底部「复制勾选名称 / 复制勾选路径」），不管用户这轮有没有提。审阅页与成品放在同一目录，一并给出；同时给总览拼图。
 - 批量工具自带的 contact sheet 若把整图误拆成多宫格（自动检测误判），不要直接交付，改为自建审阅页，保证每张候选按整图出现一次。
-- **用 PIL 画任何中文标注必须显式加载中文字体**：`ImageFont.truetype(r"C:\Windows\Fonts\msyhbd.ttc", size)`。不传 font 时 PIL 用默认位图字体，不含中文字形，`ImageDraw.text()` 会把中文画成方块/乱码（联系表、总览图、标注图都会中招）。生成后要回读确认中文可读。
+- **用 PIL 画任何中文标注必须显式加载中文字体**：`ImageFont.truetype(r"<系统字体目录>\msyhbd.ttc", size)`。不传 font 时 PIL 用默认位图字体，不含中文字形，`ImageDraw.text()` 会把中文画成方块/乱码（联系表、总览图、标注图都会中招）。生成后要回读确认中文可读。
 - **不要用 PowerShell 的 `Get-Content` / `Set-Content` 改写含中文的文件**（会按 GBK 读入再按 UTF-8 写出，整篇变乱码）。一律用 Python `open(..., encoding="utf-8")` 或 write/edit 工具改写；改完必须回读校验中文文本正常。
 
 ---

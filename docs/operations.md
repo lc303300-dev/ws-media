@@ -124,7 +124,7 @@ node run   --node-id <id> --submit-id <uuid> --credit-token <token>
 - **管线默认账号**：`dreamina_account default name=<n>`（或工具的 `dreaminaAccount` 配置）→ `generate_video` / `generate_image` / `batch_image` 在**每次 CLI 调用前**调 `ensureActiveAccount`：指纹一致时只做一次 `reg query`（零写入），不一致才加租约切换（`locks/providers/...` 之外的 `dreamina-account` 单槽锁）。
 - **切换纪律**：有活动即梦任务（`locks/providers/seedance-cli|image` 内未过期 `.lock`）时 `use`/`default` 会拒绝切换（除非 `force=true`），否则进行中的任务会用错账号轮询/提交。
 - **浏览器即账号锚点（2026-10-17 实战踩坑）**：**同一台机器上不同浏览器登录的是不同即梦账号**，而画布是否"看得见"取决于 CLI 登录态与浏览器账号是否一致。实测：**Chrome = `ISUN`**（user_id `960342070926412`），默认浏览器对应的是另一个账号。所以：
-  1. 打开即梦画布 / 授权页**必须显式用 Chrome 可执行文件**：`Start-Process "C:\Program Files\Google\Chrome\Application\chrome.exe" -ArgumentList "<url>"`；`Start-Process "<url>"`（不带 exe）会落到默认浏览器 → 等于打开错账号的页面。
+  1. 打开即梦画布 / 授权页**必须显式用 Chrome 可执行文件**：`Start-Process "<Chrome 可执行文件>" -ArgumentList "<url>"`；`Start-Process "<url>"`（不带 exe）会落到默认浏览器 → 等于打开错账号的页面。
   2. **建画布 / 上传素材 / 建节点前，先 `dreamina_account current` 核对**目标浏览器账号；不一致就先 `use`（同账号库内可切）或 `login`（账号库缺失时走设备授权）。只切旧 CLI 子键或只切画布子键都会导致校验失败（`切换校验失败：期望 user_id=…，实际 user_id=…`），此时应 `auth logout` 后重新 `dreamina_account login`，不要反复 `use`。
   3. 账号库里某账号若**只有 `token.txt` 没有 `canvas-token.txt`**（且 `account.json` 无 `canvasSubKey`），说明当年只备份了旧 CLI，**画布侧不可切**，必须重新 OAuth 授权补全。
   4. 画布 `webUrl` 交付给用户时也用 Chrome 打开 —— 否则用户在自己的（另一账号的）浏览器里看不到刚建的画布。

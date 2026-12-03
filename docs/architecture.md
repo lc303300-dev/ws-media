@@ -25,8 +25,8 @@
 > **不能直接删 `engines.dsh`**：缺失时会回退检查 `peerDependencies` 里锁死的 `@deepseek-ai/dsh-*`，反而重新被拦。
 >
 > **离线验证（无需重启）**：
-> `$env:ELECTRON_RUN_AS_NODE=1; & "D:\AI\DeepSeek Harness\DeepSeek Harness.exe" --expose-internals <script.mjs>`，
-> 脚本内 `import { evaluatePluginCompatibility, getDshRuntimeVersion } from 'file:///D:/AI/DeepSeek Harness/resources/app.asar/dsh/node_modules/@deepseek-ai/dsh-app-boot/lib/index.js'`，
+> `$env:ELECTRON_RUN_AS_NODE=1; & "<DSH 安装目录>\DeepSeek Harness.exe" --expose-internals <script.mjs>`，
+> 脚本内 `import { evaluatePluginCompatibility, getDshRuntimeVersion } from 'file:///<DSH 安装目录>/resources/app.asar/dsh/node_modules/@deepseek-ai/dsh-app-boot/lib/index.js'`，
 > 用它读 `package.json`。返回 `undefined` = 兼容；返回对象（带 `requirements`）= 该行会被禁用。
 >
 > **部署注意（第二条坑，2026-10-18 踩到）**：profile 的 `node_modules/ws-media` 必须是**指向本仓库的链接**

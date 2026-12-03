@@ -61,34 +61,13 @@ export function browserLaunchSpec(
  * 解析用于打开画布的浏览器可执行文件。
  *
  * 必须落到**一个具体浏览器**：只有指定了浏览器，才能同时固定它的 `--user-data-dir`，
- * 从而让即梦的登录态长期保留。未显式配置时按 Chrome → Edge 的顺序探测。
+ * 从而让即梦的登录态长期保留。**不自动探测**——必须显式配置浏览器路径。
  */
 export async function resolveBrowserBinary(configured?: string): Promise<string | undefined> {
   const explicit = String(configured ?? '').trim()
   if (explicit.length > 0) return explicit
-  const { access } = await import('node:fs/promises')
-  const programFiles = process.env['ProgramFiles'] ?? 'C:\\Program Files'
-  const programFilesX86 = process.env['ProgramFiles(x86)'] ?? 'C:\\Program Files (x86)'
-  const localAppData = process.env['LOCALAPPDATA'] ?? ''
-  const candidates =
-    process.platform === 'win32'
-      ? [
-          join(programFiles, 'Google', 'Chrome', 'Application', 'chrome.exe'),
-          join(programFilesX86, 'Google', 'Chrome', 'Application', 'chrome.exe'),
-          localAppData.length > 0 ? join(localAppData, 'Google', 'Chrome', 'Application', 'chrome.exe') : '',
-          join(programFilesX86, 'Microsoft', 'Edge', 'Application', 'msedge.exe'),
-          join(programFiles, 'Microsoft', 'Edge', 'Application', 'msedge.exe'),
-        ]
-      : ['/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/usr/bin/google-chrome', '/usr/bin/chromium']
-  for (const candidate of candidates) {
-    if (candidate.length === 0) continue
-    try {
-      await access(candidate)
-      return candidate
-    } catch {
-      /* try the next candidate */
-    }
-  }
+  // 只走配置；不探测 Program Files 等本机安装位置（包要跨机器分发）。
+  // 需要时由使用方显式配置，或在 PATH 里提供 chrome / msedge。
   return undefined
 }
 

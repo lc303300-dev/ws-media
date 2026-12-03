@@ -116,7 +116,7 @@ if (Test-Path $srcSkills) {
 Write-Host ""
 $ffmpegFound = $false
 try { $null = Get-Command ffmpeg -ErrorAction Stop; $ffmpegFound = $true } catch {}
-if (-not $ffmpegFound -and -not (Test-Path "C:\Program Files\oopz\ffmpeg.exe")) {
+if (-not $ffmpegFound -and -not (Test-Path $env:FFMPEG_PATH -ErrorAction SilentlyContinue)) {
     Write-Host "  [提示] 未检测到 ffmpeg；video_to_gif 需要它（可安装或用 FFMPEG_PATH 指定路径）。" -ForegroundColor Yellow
 } else {
     Write-Host "  ffmpeg 可用：video_to_gif 就绪" -ForegroundColor Green

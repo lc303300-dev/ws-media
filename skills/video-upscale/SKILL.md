@@ -23,7 +23,7 @@ whenToUse: 用户要求视频超清 / 超分 / 升到 2K / 4K / 提高清晰度�
 ### A1. 勘测
 
 ```powershell
-$ff = "C:\Program Files\oopz\ffmpeg.exe"   # 顺序：$env:FFMPEG_PATH → PATH → C:\Program Files\oopz\ffmpeg.exe 等常见位置
+$ff = $env:FFMPEG_PATH   # 顺序：$env:FFMPEG_PATH → PATH
 & $ff -hide_banner -i "<源文件>" 2>&1 | Select-String "Duration|Stream #"
 ```
 
@@ -92,7 +92,7 @@ $ff = "C:\Program Files\oopz\ffmpeg.exe"   # 顺序：$env:FFMPEG_PATH → PATH 
   "canvasName": "<画布名>",
   "resolution": "2K",
   "createdAt": "2026-11-27T17:22:00+08:00",
-  "source": { "kind": "local-file", "file": "D:\\...\\480P.mp4", "segmentSeconds": 23.8, "segments": 9 },
+  "source": { "kind": "local-file", "file": "<视频目录>/480P.mp4", "segmentSeconds": 23.8, "segments": 9 },
   "items": [
     { "index": 1, "sourceNodeId": "node_xxx", "outputNodeId": "node_yyy", "title": "某项目480P-01_2K_智能超清" }
   ]
