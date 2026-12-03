@@ -28,7 +28,7 @@
 
 import { createHash } from 'node:crypto'
 import type { RegRunner } from './dreamina-keychain.ts'
-import { execFileTracked } from './host-resources.ts'
+import { execFileTracked } from './exec.ts'
 
 /* ------------------------------------------------------------------ */
 /* 常量：制品与本地身份                                                  */
@@ -865,8 +865,8 @@ export function createCanvasCli(options: CanvasCliOptions): CanvasCli {
           const isScriptShim = /[.](cmd|bat)$/i.test(binary)
           const spawnBinary = isScriptShim ? (process.env.ComSpec || 'cmd.exe') : binary
           const spawnArgv = isScriptShim ? ['/d', '/s', '/c', binary, ...argv] : argv
-          // Tracked variant: a Host shutdown stops this CLI child instead of
-          // letting it hold the process open past the update gate's deadline.
+          // Each call carries its own timeout, so a stalled CLI can never hold
+          // the process open indefinitely.
           const { stdout, stderr } = await execFileTracked(spawnBinary, spawnArgv, {
             timeout: budget,
             maxBuffer: 32 * 1024 * 1024,

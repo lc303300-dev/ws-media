@@ -1,6 +1,6 @@
 # dsh-media-plugins
 
-DSH Studio 媒体与业务能力组合包（bundle），一次安装带来 18 个工具、12 个技能与一个完成通知
+DSH Studio 媒体与业务能力组合包（bundle），一次安装带来 18 个工具与 12 个技能
 （**当前火山方舟通道已屏蔽，`describe_image` / `Ws_tool-vision` 未注册**，注册表见 `cordis.patch.yml`），
 覆盖 Codex_Wsstudio 指南（P0–P4 + 受约束修订系统 + Codex_IS 受治理图片业务 Skill 层）在 DSH 平台上的重建：
 
@@ -22,7 +22,6 @@ DSH Studio 媒体与业务能力组合包（bundle），一次安装带来 18 �
 | `image_skill_pipeline` | 图片业务 Skill 项目管线（Codex_IS project-pipeline）：create 校验已发布包收据/包哈希 + 比例/场景数/候选数契约门禁，按 references 逐场景建素材槽；add_material 只收 allowed_slot_ids 声明槽并校验每场景参考图上限；lock_materials sha256 快照锁定（变化作废提示词）；set_prompt/confirm_prompt 哈希绑定确认；多场景或多候选须 confirm_paid_batch 付费批次确认；start_generation --dry-run 生成执行清单（单候选 generate_image / 多候选 batch-image-generation） | 原子 JSON 状态（私有运行目录 `<private>/image-projects/`） | 无 |
 | `media_status` | 媒体/业务工具就绪检查：status（ready/degraded/unavailable）+ verify（部署验证：凭证存在性只报变量名、dreamina 二进制/登录/credit/**激活账号 + user_id + 管线默认账号 + 是否不一致**、ffmpeg、私有目录可写、语料、注册库） | 只读探针 | 无 |
 | `dreamina_account` | 即梦 CLI 账号切换。CLI **同一时刻只持有一个登录态**，真实位置是注册表 `HKCU\Software\BytedAuthClient\keychain\dreamina` 的 DPAPI 值（值名 base64 = `byted_cli_user_token`）——`~/.dreamina_cli/credential.json` 是 CLI **从不读取**的遗留文件（删掉/改坏它 CLI 照常工作）。命令：`current`（当前激活 + 管线默认）、`list`（账号库）、`save`（把当前登录态存为命名账号）、`use`（切换；有活动即梦任务时拒绝，除非 `force=true`）、`default`（**设置管线默认账号并立即切换**）、`rename`（给账号改名，默认指针跟随）、`login`（引导 OAuth Device Flow：先把现有登录态自动备份入库再清空，输出 `verification_uri`/`user_code`/`device_code`，用目标浏览器授权）、`login-check`（轮询完成授权并自动入库）、`forget`（从库中删账号，不动当前登录态）。账号名大小写不敏感（显示保留写法，如 `ISUN`/`wsstudio`）。只输出 user_id/额度/指纹，绝不输出登录态内容 | Windows 注册表 keychain + `<private>/dreamina-accounts/` | 无 |
-| 完成通知 | 答案生成完成时弹 Windows 托盘气泡 | `notify-toast.ps1` | 无（仅 Windows） |
 
 所有任务状态、锁、日志、注册库、项目/批次状态写入 **私有运行目录**
 `<workspace>/.dsh-media-private/`（对应 `.codex-image-private`），凭证走 DSH credentials

@@ -124,9 +124,8 @@ function makePriceAt(config: ResolvedConfig): PriceResolver {
     }
   }
   // One startup pull only. There is deliberately no periodic refresh: a
-  // recurring timer here is a host-lifetime resource, and the desktop update
-  // gate only installs an update after the Host exits by itself following its
-  // shutdown acknowledgement. A ref'd interval makes that impossible.
+  // recurring timer is a host-lifetime resource that delays process exit under
+  // any front end, and a stale price table is cheap to refresh by restarting.
   void refresh()
 
   const priceAt = (model: string | undefined, timestampMs: number): CostPrice => {

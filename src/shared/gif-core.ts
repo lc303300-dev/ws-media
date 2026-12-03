@@ -15,7 +15,7 @@
  * @module dsh-media-plugins/shared/gif-core
  */
 
-import { execFileTracked } from './host-resources.ts'
+import { execFileTracked } from './exec.ts'
 import { access, mkdir, readdir, stat, unlink } from 'node:fs/promises'
 import { join } from 'node:path'
 
