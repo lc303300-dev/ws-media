@@ -1,0 +1,19 @@
+{
+  "mcpServers": {
+    "ws_media": {
+      "command": "node",
+      "cwd": ".",
+      "args": [
+        "./scripts/codex-mcp.mjs"
+      ],
+      "env_vars": [
+        "COMFLY_API_KEY",
+        "APIMART_API_KEY",
+        "GEMINI_API_KEY",
+        "WS_MEDIA_PROXY_URL",
+        "FFMPEG_PATH"
+      ],
+      "tool_timeout_sec": 1800
+    }
+  }
+}

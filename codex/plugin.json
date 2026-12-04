@@ -1,0 +1,20 @@
+{
+  "name": "ws-media",
+  "description": "在 Codex 中生成和处理图片与视频，编写媒体提示词并管理制作批次。",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "requires_local_executor": true,
+  "author": {
+    "name": "lc303300-dev"
+  },
+  "interface": {
+    "displayName": "WsMedia",
+    "shortDescription": "图片、视频与媒体提示词工作流",
+    "longDescription": "生成图片与视频、处理本地媒体、编写媒体提示词并管理制作批次。付费提交使用现有工具的确认与票据机制。",
+    "developerName": "lc303300-dev",
+    "category": "Creative",
+    "capabilities": [
+      "Write"
+    ]
+  }
+}

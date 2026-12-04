@@ -33,7 +33,7 @@
     "./package.json": "./package.json"
   },
   "files": [
-    "dist/",
+    "dist/*.js",
     "cordis.patch.yml",
     "setup.ps1",
     "skills/",
@@ -51,9 +51,12 @@
   "scripts": {
     "prepare": "tsdown",
     "build": "tsdown",
+    "package:codex": "pnpm build && node scripts/package-codex.mjs",
+    "test:codex": "node scripts/test-codex.mjs",
     "test": "node --test \"tests/*.test.mjs\""
   },
   "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
     "sharp": "^0.35.3",
     "undici": "^8.10.0"
   },

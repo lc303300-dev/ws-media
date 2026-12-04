@@ -1,0 +1,20 @@
+{
+  "name": "ws-media",
+  "interface": {
+    "displayName": "WsMedia"
+  },
+  "plugins": [
+    {
+      "name": "ws-media",
+      "source": {
+        "source": "local",
+        "path": "./plugins/ws-media"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Creative"
+    }
+  ]
+}

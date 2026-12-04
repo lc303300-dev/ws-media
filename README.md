@@ -252,3 +252,7 @@ pnpm test    # node --test（182 个离线单测，覆盖路由/失败分类/熔
 | `scripts/configure-keys.ps1` | configure-api-key.ps1 | 隐藏式写 API Key 到 `$DSH_HOME/.credentials.yaml`，值不回显 |
 运行时就绪详情用 `media_status` 工具的 `status` / `verify` 命令。
 
+# Codex 安装
+
+WsMedia 也可打包为 Codex 本地插件，包含现有 10 个媒体工具和 18 个技能。安装、凭证与发布流程见 [Codex 指南](docs/codex.md)。
+
