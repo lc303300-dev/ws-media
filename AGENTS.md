@@ -22,7 +22,7 @@ DSH 媒体能力包。一次安装提供 10 个工具与 18 个技能：只做�
 
 - **视频**：只有一条线 —— `skills/video-prompt-orchestrator`（导演线）。单条走非破坏性提示词门，多素材走批次模式（`prompt_batch`）。
 - **短剧 / 剧情 TVC**：入口 `skills/drama-mode`（解耦能力集），规则库 `skills/drama-tvc-prompt`。
-- **图片**：`skills/default-image-generation`（单张）/ `skills/batch-image-generation`（批量）/ `skills/image-repaint-cleanup`（洗图）。
+- **图片**：`skills/default-image-generation`（单张）/ `skills/batch-image-generation`（批量）/ `skills/image-repaint-cleanup`（洗图）/ `skills/image-redraw`（重绘：参考图先缩到 280 并裁成非标准比例再生成）。
 - 各线路的参数级细节见 `docs/tool-contracts.md`。
 
 ## 布局
