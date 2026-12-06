@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "ws_media": {
+      "command": "node",
+      "args": [
+        "./scripts/codex-mcp.mjs"
+      ],
+      "env": {}
+    }
+  }
+}

@@ -53,6 +53,9 @@
     "build": "tsdown",
     "package:codex": "pnpm build && node scripts/package-codex.mjs",
     "test:codex": "node scripts/test-codex.mjs",
+    "package:antigravity": "pnpm build && node scripts/package-antigravity.mjs",
+    "install:antigravity": "pnpm package:antigravity && node scripts/install-antigravity.mjs",
+    "test:antigravity": "node scripts/test-antigravity.mjs",
     "test": "node --test \"tests/*.test.mjs\""
   },
   "dependencies": {

@@ -1,0 +1,17 @@
+{
+  "name": "ws-media",
+  "displayName": "WsMedia",
+  "description": "在 Antigravity 中生成和处理图片与视频，编写媒体提示词并管理制作批次。提供 10 个 MCP 媒体工具与完整技能集。",
+  "author": {
+    "name": "lc303300-dev"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lc303300-dev/ws-media.git"
+  },
+  "suggestedPrompts": [
+    "用 generate_image 生成一张 16:9 的电影感概念图",
+    "对 outputs 里的图片执行洗图（image-repaint-cleanup）",
+    "用导演线（video-prompt-orchestrator）生成一条 8 秒视频节点"
+  ]
+}
